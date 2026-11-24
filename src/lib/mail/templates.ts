@@ -40,6 +40,8 @@ export interface MailContext {
   freeSlots?: number | null;
   /** Für die Bestätigung der Interessensabfrage */
   interest?: { answer: string; mode: string; track_group: string; vehicle: string; waitlist?: number } | null;
+  /** Einladung: false = direkt eingeladen, ohne Vormerkung über das Save the Date */
+  vorgemerkt?: boolean;
 }
 
 export interface RenderedMail {
@@ -237,7 +239,9 @@ export function renderMail(type: MailType, ctx: MailContext): RenderedMail {
       preheader = reserviert ? "Jetzt verbindlich anmelden – Ihr persönlicher Link ist in dieser Mail." : "";
       blocks = reserviert
         ? [
-            { p: "vielen Dank, dass Sie sich für unsere Weihnachtsfeier der anderen Art vorgemerkt haben. Jetzt wird es offiziell: Wir laden Sie herzlich ein zu FOI Racing auf dem Hockenheimring." },
+            ctx.vorgemerkt === false
+              ? { p: "wir möchten Sie ganz persönlich zu unserer Weihnachtsfeier der anderen Art einladen: FOI Racing auf dem Hockenheimring – mit Runden auf der Strecke, Drift-Fahrten mit Profis am Steuer und einem Early Dinner in der Loge." }
+              : { p: "vielen Dank, dass Sie sich für unsere Weihnachtsfeier der anderen Art vorgemerkt haben. Jetzt wird es offiziell: Wir laden Sie herzlich ein zu FOI Racing auf dem Hockenheimring." },
             { facts: FAKTEN },
             { p: `Ihr Platz ist für Sie reserviert – bis ${fmtDate(ctx.offerExpiresAt!)}. Bitte melden Sie sich bis dahin über Ihren persönlichen Link verbindlich an, das dauert nur zwei Minuten. Danach geben wir den Platz an den nächsten Gast auf der Warteliste weiter.` },
             { p: "Bei der Anmeldung wählen Sie, wie Sie dabei sein möchten: mit dem eigenen Wagen auf der Strecke, als Beifahrer im Drift-Wagen mit einem Profi am Steuer oder nur zum Early Dinner am Abend." },

@@ -144,10 +144,17 @@ export async function processQueue(opts: { guestId?: string; max?: number } = {}
       }
     }
 
+    let vorgemerkt: boolean | undefined;
+    if (job.type === "einladung") {
+      const { data: vi } = await supa.from("event_interest").select("answer").eq("guest_id", job.guest_id).maybeSingle();
+      vorgemerkt = !!vi && ["dabei", "interessiert"].includes(String((vi as { answer: string }).answer));
+    }
+
     let mail;
     try {
       mail = renderMail(job.type as MailType, {
         interest,
+        vorgemerkt,
         guest: guest as Guest,
         siteUrl: env.siteUrl,
         participationType: reg?.participation_type ?? null,
