@@ -78,7 +78,9 @@ export const PARTNERS: { name: string; href: string; logo: string; w: number; h:
   { name: "ox8 Corporate Finance", href: "https://ox8-cf.com", logo: "ox8-k5.png", w: 71, h: 56 },
   { name: "COVADO", href: "https://covado.de/", logo: "covado-k5.png", w: 116, h: 56 },
   { name: "ROHDE BAIER", href: "https://rohdebaier.de/", logo: "rohde-baier-k5.png", w: 124, h: 56 },
-  { name: "Lamborghini Stuttgart", href: "https://www.lamborghini-stuttgart.com/", logo: "lamborghini-k5.png", w: 92, h: 56 },
+  { name: "emodrom group", href: "https://eus.emodrom-group.com/", logo: "emodrom-k5.png", w: 118, h: 56 },
+  { name: "Hockenheimring", href: "https://www.hockenheimring.de/", logo: "hockenheimring-k5.png", w: 118, h: 56 },
+  { name: "MARKTFORM", href: "https://marktform.com/", logo: "marktform-k5.png", w: 118, h: 56 },
 ];
 
 const FAKTEN = [
@@ -120,7 +122,7 @@ export function renderMail(type: MailType, ctx: MailContext): RenderedMail {
   let preheader = "";
   let from: string | undefined = HOSTS_FROM; // beide Gastgeber im Absender (Standard für alle Mails)
   let assets = ctx.siteUrl;
-  let footer = "Frontline of Innovation · in Zusammenarbeit mit School of Racing · mit freundlicher Unterstützung von KOS Klima, UNZER, billiger.de, ox8 Corporate Finance, COVADO, ROHDE BAIER und Lamborghini Stuttgart";
+  let footer = "Frontline of Innovation · in Zusammenarbeit mit School of Racing · mit freundlicher Unterstützung von KOS Klima, UNZER, billiger.de, ox8 Corporate Finance, COVADO, ROHDE BAIER, emodrom, Hockenheimring und MARKTFORM";
   let blocks: Block[] = [];
   let gruss = GRUSS;
   let unsubscribe: string | undefined;
@@ -474,13 +476,13 @@ function toHtml(anrede: string, blocks: Block[], siteUrl: string, preheader = ""
       if ("facts" in b)
         return `<p style="margin:0 0 16px;padding:14px 16px;border-left:3px solid #E6941A;background:#f6f6f4;font-size:15px">${esc(b.facts).replace(/\n/g, "<br>")}</p>`;
       if ("partners" in b)
-        return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:8px 0 24px;border-top:1px solid #e5e5e5;border-bottom:1px solid #e5e5e5"><tr><td style="padding:16px 0 6px;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#E6941A">Möglich gemacht von unseren Partnern</td></tr><tr><td style="padding:6px 0 14px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="table-layout:fixed">${[PARTNERS.slice(0, 4), PARTNERS.slice(4)]
+        return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:8px 0 24px;border-top:1px solid #e5e5e5;border-bottom:1px solid #e5e5e5"><tr><td style="padding:16px 0 6px;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#E6941A">Möglich gemacht von unseren Partnern</td></tr><tr><td style="padding:6px 0 14px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="table-layout:fixed">${[PARTNERS.slice(0, 5), PARTNERS.slice(5)]
           .map(
             (row) =>
               `<tr>${row
                 .map(
                   (x) =>
-                    `<td width="25%" align="center" valign="middle" style="padding:8px 3px"><a href="${esc(x.href)}" style="display:block;margin:0 auto;width:${Math.min(100, Math.round((x.w / 130) * 100))}%;max-width:${x.w}px;text-decoration:none;background:#ffffff;border-radius:3px"><img src="${esc(siteUrl)}/images/mail/${x.logo}" width="${x.w}" alt="${esc(x.name)}" style="display:block;border:0;border-radius:3px;width:100%;max-width:${x.w}px;height:auto"></a></td>`,
+                    `<td width="20%" align="center" valign="middle" style="padding:8px 3px"><a href="${esc(x.href)}" style="display:block;margin:0 auto;width:${Math.min(100, Math.round((x.w / 118) * 100))}%;max-width:${x.w}px;text-decoration:none;background:#ffffff;border-radius:3px"><img src="${esc(siteUrl)}/images/mail/${x.logo}" width="${x.w}" alt="${esc(x.name)}" style="display:block;border:0;border-radius:3px;width:100%;max-width:${x.w}px;height:auto"></a></td>`,
                 )
                 .join("")}</tr>`,
           )
