@@ -476,17 +476,17 @@ function toHtml(anrede: string, blocks: Block[], siteUrl: string, preheader = ""
       if ("facts" in b)
         return `<p style="margin:0 0 16px;padding:14px 16px;border-left:3px solid #E6941A;background:#f6f6f4;font-size:15px">${esc(b.facts).replace(/\n/g, "<br>")}</p>`;
       if ("partners" in b)
-        return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:8px 0 24px;border-top:1px solid #e5e5e5;border-bottom:1px solid #e5e5e5"><tr><td style="padding:16px 0 6px;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#E6941A">Möglich gemacht von unseren Partnern</td></tr><tr><td style="padding:6px 0 14px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="table-layout:fixed">${[PARTNERS.slice(0, 5), PARTNERS.slice(5)]
+        return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:8px 0 24px;border-top:1px solid #e5e5e5;border-bottom:1px solid #e5e5e5"><tr><td style="padding:16px 0 6px;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#E6941A">Möglich gemacht von unseren Partnern</td></tr><tr><td style="padding:6px 0 14px">${[PARTNERS.slice(0, 4), PARTNERS.slice(4, 7), PARTNERS.slice(7)]
           .map(
             (row) =>
-              `<tr>${row
+              `<table role="presentation" align="center" width="${row.length * 25}%" cellpadding="0" cellspacing="0" style="table-layout:fixed;margin:0 auto"><tr>${row
                 .map(
                   (x) =>
-                    `<td width="20%" align="center" valign="middle" style="padding:8px 3px"><a href="${esc(x.href)}" style="display:block;margin:0 auto;width:${Math.min(100, Math.round((x.w / 118) * 100))}%;max-width:${x.w}px;text-decoration:none;background:#ffffff;border-radius:3px"><img src="${esc(siteUrl)}/images/mail/${x.logo}" width="${x.w}" alt="${esc(x.name)}" style="display:block;border:0;border-radius:3px;width:100%;max-width:${x.w}px;height:auto"></a></td>`,
+                    `<td width="${Math.round(100 / row.length)}%" align="center" valign="middle" style="padding:8px 3px"><a href="${esc(x.href)}" style="display:block;margin:0 auto;width:${Math.min(100, Math.round((x.w / 130) * 100))}%;max-width:${x.w}px;text-decoration:none;background:#ffffff;border-radius:3px"><img src="${esc(siteUrl)}/images/mail/${x.logo}" width="${x.w}" alt="${esc(x.name)}" style="display:block;border:0;border-radius:3px;width:100%;max-width:${x.w}px;height:auto"></a></td>`,
                 )
-                .join("")}</tr>`,
+                .join("")}</tr></table>`,
           )
-          .join("")}</table></td></tr></table>`;
+          .join("")}</td></tr></table>`;
       if ("code" in b)
         return `<p style="margin:0 0 16px">Ihr persönlicher Code:<br><span style="display:inline-block;margin-top:6px;padding:8px 14px;background:#000;color:#fff;font-family:'Courier New',monospace;font-size:20px;letter-spacing:3px">${esc(b.code)}</span></p>`;
       if (!("buttons" in b)) return "";
