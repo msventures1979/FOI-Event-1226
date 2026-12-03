@@ -71,7 +71,7 @@ export const INTEREST_FROM = "FOI Weihnachtsfeier <weihnachtsfeier@frontlineofin
 const GRUSS = "Herzliche Grüße aus Mannheim\nMatthias Storch und Süleyman Acar";
 /** Partner mit Link und dunklem Logo für helle Mails (Logos liegen unter /images/mail/) */
 export const PARTNERS: { name: string; href: string; logo: string; w: number; h: number }[] = [
-  { name: "School of Racing", href: "https://www.school-of-racing.de", logo: "school-of-racing-k5.png", w: 63, h: 56 },
+  { name: "School of Racing", href: "https://www.school-of-racing.de", logo: "school-of-racing-k5.png", w: 67, h: 56 },
   { name: "KOS Klima", href: "https://kosklima.de", logo: "kos-klima-k5.png", w: 120, h: 56 },
   { name: "UNZER", href: "https://www.unzer.com/de/", logo: "unzer-k5.png", w: 104, h: 56 },
   { name: "billiger.de", href: "https://www.billiger.de", logo: "billiger-k5.png", w: 90, h: 56 },
