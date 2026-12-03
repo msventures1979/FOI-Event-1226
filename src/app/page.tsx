@@ -53,7 +53,7 @@ export default async function Home() {
               <Stat value={showFree ? `${slots!.free}` : "100"} label={showFree ? "Plätze noch frei" : "Plätze, nicht mehr"} border="br" />
               <Stat value="3" label="Arten, dabei zu sein" border="b" />
               <Stat value="1" label="Charity-Auktion für den guten Zweck" border="r" />
-              <Stat value="10" label="Partner, die den Tag möglich machen" gold />
+              <Stat value="11" label="Partner, die den Tag möglich machen" gold />
             </dl>
           </div>
         </div>
@@ -62,8 +62,8 @@ export default async function Home() {
       {/* Partnerleiste */}
       <section aria-label="Partner" className="border-b border-line bg-[#050505]">
         <div className="mx-auto max-w-[1240px] px-6 py-7">
-          <div className="grid grid-cols-2 place-items-center gap-x-8 gap-y-7 sm:grid-cols-5 lg:gap-x-12">
-            <span className="col-span-2 font-display text-xs uppercase tracking-[0.22em] text-gold sm:col-span-5">Partner</span>
+          <div className="flex flex-wrap items-center justify-center gap-x-10 gap-y-7 lg:gap-x-12">
+            <span className="w-full font-display text-xs uppercase tracking-[0.22em] text-gold">Partner</span>
             <a href="https://www.school-of-racing.de" target="_blank" rel="noopener noreferrer" className="group"><Image src="/images/school-of-racing.svg" alt="School of Racing" width={55} height={44} unoptimized className="h-[44px] w-auto opacity-85 transition-opacity group-hover:opacity-100" /></a>
             <a href="https://kosklima.de" target="_blank" rel="noopener noreferrer" className="group"><Image src="/images/kos-klima.png" alt="KOS Klima" width={118} height={20} className="h-5 w-auto opacity-85 transition-opacity group-hover:opacity-100" /></a>
             <a href="https://www.unzer.com/de/" target="_blank" rel="noopener noreferrer" className="group"><Image src="/images/unzer.png" alt="UNZER" width={97} height={22} className="h-[22px] w-auto opacity-85 transition-opacity group-hover:opacity-100" /></a>
@@ -72,6 +72,7 @@ export default async function Home() {
             <a href="https://covado.de/" target="_blank" rel="noopener noreferrer" className="group"><Image src="/images/covado.png" alt="COVADO Trusted Advisor" width={108} height={30} className="h-[30px] w-auto opacity-85 transition-opacity group-hover:opacity-100" /></a>
             <a href="https://rohdebaier.de/" target="_blank" rel="noopener noreferrer" className="group"><Image src="/images/rohde-baier.png" alt="ROHDE BAIER" width={152} height={16} className="h-[16px] w-auto opacity-85 transition-opacity group-hover:opacity-100" /></a>
             <a href="https://eus.emodrom-group.com/" target="_blank" rel="noopener noreferrer" className="group"><Image src="/images/emodrom.png" alt="emodrom group" width={152} height={26} className="h-[26px] w-auto opacity-85 transition-opacity group-hover:opacity-100" /></a>
+            <a href="https://e4qualification.com/" target="_blank" rel="noopener noreferrer" className="group"><Image src="/images/e4qualification.png" alt="e4Qualification" width={122} height={26} className="h-[26px] w-auto opacity-85 transition-opacity group-hover:opacity-100" /></a>
             <a href="https://www.hockenheimring.de/" target="_blank" rel="noopener noreferrer" className="group"><Image src="/images/hockenheimring.png" alt="Hockenheimring" width={144} height={26} className="h-[26px] w-auto opacity-85 transition-opacity group-hover:opacity-100" /></a>
             <a href="https://marktform.com/" target="_blank" rel="noopener noreferrer" className="group"><Image src="/images/marktform.png" alt="MARKTFORM" width={139} height={25} className="h-[25px] w-auto opacity-85 transition-opacity group-hover:opacity-100" /></a>
           </div>
@@ -253,7 +254,7 @@ export default async function Home() {
       <section aria-labelledby="partner-h" className="mx-auto max-w-[1240px] px-6 py-16">
         <h2 id="partner-h" className="mb-2 text-center font-display text-sm font-medium uppercase tracking-[0.24em] text-gold">Partner</h2>
         <p className="mb-8 text-center text-base text-muted">Dieser Tag wird von unseren Partnern getragen. Für Sie ist er kostenfrei.</p>
-        <div className="grid grid-cols-2 gap-6 md:grid-cols-5">
+        <div className="flex flex-wrap justify-center gap-4 md:gap-6 [&>*]:basis-[calc((100%-2rem)/3)] md:[&>*]:basis-[calc((100%-7.5rem)/6)] [&_img]:max-w-full [&_img]:object-contain">
           <PartnerTile><a href="https://www.school-of-racing.de" target="_blank" rel="noopener noreferrer" className="group"><Image src="/images/school-of-racing.svg" alt="School of Racing" width={95} height={76} unoptimized className="h-[76px] w-auto opacity-90 transition-opacity group-hover:opacity-100" /></a></PartnerTile>
           <PartnerTile><a href="https://kosklima.de" target="_blank" rel="noopener noreferrer" className="group"><Image src="/images/kos-klima.png" alt="KOS Klima" width={153} height={26} className="h-[26px] w-auto opacity-90 transition-opacity group-hover:opacity-100" /></a></PartnerTile>
           <PartnerTile><a href="https://www.unzer.com/de/" target="_blank" rel="noopener noreferrer" className="group"><Image src="/images/unzer.png" alt="UNZER" width={123} height={28} className="h-7 w-auto opacity-90 transition-opacity group-hover:opacity-100" /></a></PartnerTile>
@@ -262,6 +263,7 @@ export default async function Home() {
           <PartnerTile><a href="https://covado.de/" target="_blank" rel="noopener noreferrer" className="group"><Image src="/images/covado.png" alt="COVADO Trusted Advisor" width={144} height={40} className="h-[40px] w-auto opacity-90 transition-opacity group-hover:opacity-100" /></a></PartnerTile>
           <PartnerTile><a href="https://rohdebaier.de/" target="_blank" rel="noopener noreferrer" className="group"><Image src="/images/rohde-baier.png" alt="ROHDE BAIER" width={133} height={14} className="h-[14px] w-auto opacity-90 transition-opacity group-hover:opacity-100" /></a></PartnerTile>
           <PartnerTile><a href="https://eus.emodrom-group.com/" target="_blank" rel="noopener noreferrer" className="group"><Image src="/images/emodrom.png" alt="emodrom group" width={199} height={34} className="h-[34px] w-auto opacity-90 transition-opacity group-hover:opacity-100" /></a></PartnerTile>
+          <PartnerTile><a href="https://e4qualification.com/" target="_blank" rel="noopener noreferrer" className="group"><Image src="/images/e4qualification.png" alt="e4Qualification" width={159} height={34} className="h-[34px] w-auto opacity-90 transition-opacity group-hover:opacity-100" /></a></PartnerTile>
           <PartnerTile><a href="https://www.hockenheimring.de/" target="_blank" rel="noopener noreferrer" className="group"><Image src="/images/hockenheimring.png" alt="Hockenheimring" width={189} height={34} className="h-[34px] w-auto opacity-90 transition-opacity group-hover:opacity-100" /></a></PartnerTile>
           <PartnerTile><a href="https://marktform.com/" target="_blank" rel="noopener noreferrer" className="group"><Image src="/images/marktform.png" alt="MARKTFORM" width={178} height={32} className="h-[32px] w-auto opacity-90 transition-opacity group-hover:opacity-100" /></a></PartnerTile>
         </div>
@@ -381,7 +383,7 @@ function HostBlock({ image, alt, eyebrow, title, text, link, dim = false }: { im
 
 function PartnerTile({ children, dashed = false }: { children: React.ReactNode; dashed?: boolean }) {
   return (
-    <div className={`flex min-h-24 items-center justify-center p-6 ${dashed ? "border border-dashed border-[#4d4d4d] text-xs uppercase tracking-[0.12em] text-[#8c8c8c]" : "border border-line-strong"}`}>
+    <div className={`flex min-h-24 items-center justify-center p-3 md:p-6 ${dashed ? "border border-dashed border-[#4d4d4d] text-xs uppercase tracking-[0.12em] text-[#8c8c8c]" : "border border-line-strong"}`}>
       {children}
     </div>
   );
