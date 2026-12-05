@@ -33,7 +33,7 @@ export const MAIL_LABEL: Record<MailType, string> = {
 };
 
 export interface MailContext {
-  guest: Pick<Guest, "salutation" | "title" | "first_name" | "last_name" | "code" | "manage_token"> & Partial<Pick<Guest, "status">>;
+  guest: Pick<Guest, "salutation" | "title" | "first_name" | "last_name" | "code" | "manage_token"> & Partial<Pick<Guest, "status" | "du">>;
   siteUrl: string;
   participationType?: ParticipationType | null;
   offerExpiresAt?: string | null;
@@ -86,7 +86,7 @@ export const PARTNERS: { name: string; href: string; logo: string; w: number; h:
   { name: "MARKTFORM", href: "https://marktform.com/", logo: "marktform-k5.png", w: 118, h: 56 },
 ];
 
-const FAKTEN = [
+const FAKTEN_ZEILEN = [
   "Montag, 14. Dezember 2026 · Hockenheimring",
   "",
   "Ihre Ankunft, je nachdem, wie Sie dabei sind:",
@@ -96,7 +96,9 @@ const FAKTEN = [
   "",
   "Auf der Strecke: 14:30 bis 16:30 Uhr",
   "Early Dinner mit Charity-Auktion: ab 18:00 Uhr in der Loge",
-].join("\n");
+];
+const FAKTEN = FAKTEN_ZEILEN.join("\n");
+const FAKTEN_DU = FAKTEN_ZEILEN.map((z) => (z.startsWith("Ihre Ankunft") ? "Deine Ankunft, je nachdem, wie du dabei bist:" : z)).join("\n");
 
 type Block =
   | { p: string }
@@ -113,6 +115,8 @@ function fmtDate(iso: string): string {
 
 export function renderMail(type: MailType, ctx: MailContext): RenderedMail {
   const g = ctx.guest;
+  // Gäste, die die Gastgeber duzen (Spalte event_guests.du) – betrifft Einladung, Bestätigung und Absage
+  const du = !!g.du;
   // Einheitlich wie im Save the Date: „Hallo Vorname,“ – Text in der Sie-Form. Ohne Vorname förmliche Anrede.
   let anrede = g.first_name?.trim() ? `Hallo ${g.first_name.trim()},` : `${briefanrede(g)},`;
   // Persönlicher Link – kein Code nötig
@@ -241,10 +245,24 @@ export function renderMail(type: MailType, ctx: MailContext): RenderedMail {
       // Erste Welle: Platz ist reserviert (status „angeboten“ mit Frist) – sonst normale Einladung
       const reserviert = g.status === "angeboten" && ctx.offerExpiresAt;
       subject = reserviert
-        ? ctx.nachfass ? "Wir haben einen Platz für Sie: FOI Racing am 14. Dezember" : "Ihr Platz ist reserviert: FOI Racing am 14. Dezember"
+        ? ctx.nachfass ? (du ? "Wir haben einen Platz für dich: FOI Racing am 14. Dezember" : "Wir haben einen Platz für Sie: FOI Racing am 14. Dezember") : du ? "Dein Platz ist reserviert: FOI Racing am 14. Dezember" : "Ihr Platz ist reserviert: FOI Racing am 14. Dezember"
         : "Ihre Einladung: FOI Racing am 14. Dezember";
-      preheader = reserviert ? "Jetzt verbindlich anmelden – Ihr persönlicher Link ist in dieser Mail." : "";
-      blocks = reserviert
+      preheader = reserviert ? (du ? "Jetzt verbindlich anmelden – dein persönlicher Link ist in dieser Mail." : "Jetzt verbindlich anmelden – Ihr persönlicher Link ist in dieser Mail.") : "";
+      blocks = reserviert && du
+        ? [
+            ctx.nachfass
+              ? { p: "auf unser Save the Date hattest du uns geantwortet, dass du grundsätzlich Interesse hast. Ein paar Plätze haben wir noch – und wir würden uns sehr freuen, wenn du am 14. Dezember dabei bist: FOI Racing auf dem Hockenheimring, mit Runden auf der Strecke, Drift-Fahrten mit Profis am Steuer und einem Early Dinner in der Loge." }
+              : { p: "wir möchten dich ganz persönlich zu unserer Weihnachtsfeier der anderen Art einladen: FOI Racing auf dem Hockenheimring – mit Runden auf der Strecke, Drift-Fahrten mit Profis am Steuer und einem Early Dinner in der Loge." },
+            { facts: FAKTEN_DU },
+            { p: `Dein Platz ist für dich reserviert – bis ${fmtDate(ctx.offerExpiresAt!)}. Bitte melde dich bis dahin über deinen persönlichen Link verbindlich an, das dauert nur zwei Minuten. Danach geben wir den Platz an den nächsten Gast auf der Warteliste weiter.` },
+            { p: "Bei der Anmeldung wählst du, wie du dabei sein möchtest: mit dem eigenen Wagen auf der Strecke, als Beifahrer im Drift-Wagen mit einem Profi am Steuer oder nur zum Early Dinner am Abend." },
+            { buttons: [{ label: "Jetzt verbindlich anmelden", href: anmelden, primary: true }, { label: "Ich kann leider nicht dabei sein", href: absagen, subtle: true }] },
+            { p: "Den kompletten Ablauf, Infos zur Charity-Auktion und Antworten auf häufige Fragen findest du auf unserer Event-Seite." },
+            { buttons: [{ label: "Programm & Ablauf ansehen", href: ctx.siteUrl }] },
+            { partners: true },
+            { ps: "Der Link gilt nur für dich persönlich. Über denselben Link siehst du später deine Anmeldung und kannst bei Bedarf absagen." },
+          ]
+        : reserviert
         ? [
             ctx.nachfass
               ? { p: "auf unser Save the Date hatten Sie uns geantwortet, dass Sie grundsätzlich Interesse haben. Ein paar Plätze haben wir noch – und wir würden uns sehr freuen, wenn Sie am 14. Dezember dabei sind: FOI Racing auf dem Hockenheimring, mit Runden auf der Strecke, Drift-Fahrten mit Profis am Steuer und einem Early Dinner in der Loge." }
@@ -300,7 +318,25 @@ export function renderMail(type: MailType, ctx: MailContext): RenderedMail {
     }
     case "bestaetigung":
       subject = "Anmeldung bestätigt: FOI Racing am 14. Dezember";
-      blocks = [
+      blocks = du ? [
+        { p: "vielen Dank für deine Anmeldung – wir freuen uns sehr auf dich! Dein Platz ist verbindlich für dich reserviert." },
+        { facts: `Deine Teilnahme: ${art}\nMontag, 14. Dezember 2026\nHockenheimring, Am Motodrom, 68766 Hockenheim` },
+        { p: "So läuft der Tag für dich:" },
+        { facts: ablauf(ctx.participationType).join("\n") },
+        ...(ctx.participationType === "own"
+          ? [{ p: "Für die Fahrt mit dem eigenen Wagen füllst du vorab eine Verzichtserklärung der School of Racing aus. Die Unterlagen schicken wir dir in Kürze gesondert zu." }]
+          : []),
+        { p: "Programm, Anfahrt und Antworten auf häufige Fragen findest du jederzeit auf racing.frontlineofinnovation.de. Treffpunkt, Parken und die letzten Details schicken wir dir zusätzlich eine Woche vor dem Termin." },
+        { buttons: [{ label: "Programm & Anfahrt ansehen", href: ctx.siteUrl }] },
+        { partners: true },
+        { buttons: [
+          { label: "In Outlook / Apple Kalender eintragen", href: `${ctx.siteUrl}/api/ics/${g.manage_token}`, primary: true },
+          { label: "Google Kalender", href: gcalAnmeldung(verwalten, ctx.participationType) },
+        ] },
+        { p: "Den Kalendereintrag findest du auch im Anhang. Hast du dir den Termin schon eingetragen, wird er damit aktualisiert." },
+        { buttons: [{ label: "Meine Teilnahme ansehen", href: verwalten }] },
+        { ps: "Falls sich deine Pläne ändern, sag bitte über „Meine Teilnahme“ ab – dann geben wir deinen Platz an den nächsten Gast auf der Warteliste weiter." },
+      ] : [
         { p: "vielen Dank für Ihre Anmeldung – wir freuen uns sehr auf Sie! Ihr Platz ist verbindlich für Sie reserviert." },
         { facts: `Ihre Teilnahme: ${art}\nMontag, 14. Dezember 2026\nHockenheimring, Am Motodrom, 68766 Hockenheim` },
         { p: "So läuft der Tag für Sie:" },
@@ -337,8 +373,13 @@ export function renderMail(type: MailType, ctx: MailContext): RenderedMail {
       ];
       break;
     case "absage":
-      subject = "Ihre Absage: FOI Racing am 14. Dezember";
-      blocks = [
+      subject = du ? "Deine Absage: FOI Racing am 14. Dezember" : "Ihre Absage: FOI Racing am 14. Dezember";
+      blocks = du
+        ? [
+            { p: "schade, dass du diesmal nicht dabei sein kannst. Deine Absage ist bei uns angekommen" + (g.status === "storniert" ? "; dein Platz geht an einen anderen Gast." : ".") },
+            { p: "Wir freuen uns, dich bei einer der nächsten Runden der Frontline of Innovation zu sehen." },
+          ]
+        : [
         { p: "schade, dass Sie diesmal nicht dabei sein können. Ihre Absage ist bei uns angekommen" + (g.status === "storniert" ? "; Ihr Platz geht an einen anderen Gast." : ".") },
         { p: "Wir freuen uns, Sie bei einer der nächsten Runden der Frontline of Innovation zu sehen." },
       ];

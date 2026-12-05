@@ -65,6 +65,8 @@ export interface Guest {
   waitlist_position: number | null;
   offer_expires_at: string | null;
   bounced: boolean;
+  /** Gastgeber duzen diesen Gast – Mails in der Du-Form */
+  du?: boolean;
   created_at: string;
 }
 
