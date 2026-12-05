@@ -80,7 +80,7 @@ export const PARTNERS: { name: string; href: string; logo: string; w: number; h:
   { name: "ox8 Corporate Finance", href: "https://ox8-cf.com", logo: "ox8-k5.png", w: 71, h: 56 },
   { name: "COVADO", href: "https://covado.de/", logo: "covado-k5.png", w: 116, h: 56 },
   { name: "ROHDE BAIER", href: "https://rohdebaier.de/", logo: "rohde-baier-k5.png", w: 124, h: 56 },
-  { name: "emodrom group", href: "https://eus.emodrom-group.com/", logo: "emodrom-k5.png", w: 118, h: 56 },
+  { name: "Motorworld Inn Hockenheimring", href: "https://eus.emodrom-group.com/", logo: "motorworld-inn-k5.png", w: 72, h: 56 },
   { name: "e4Qualification", href: "https://e4qualification.com/", logo: "e4qualification-k5.png", w: 118, h: 56 },
   { name: "Hockenheimring", href: "https://www.hockenheimring.de/", logo: "hockenheimring-k5.png", w: 118, h: 56 },
   { name: "MARKTFORM", href: "https://marktform.com/", logo: "marktform-k5.png", w: 118, h: 56 },
@@ -129,7 +129,7 @@ export function renderMail(type: MailType, ctx: MailContext): RenderedMail {
   let preheader = "";
   let from: string | undefined = HOSTS_FROM; // beide Gastgeber im Absender (Standard für alle Mails)
   let assets = ctx.siteUrl;
-  let footer = "Frontline of Innovation · in Zusammenarbeit mit School of Racing · mit freundlicher Unterstützung von KOS Klima, UNZER, billiger.de, ox8 Corporate Finance, COVADO, ROHDE BAIER, emodrom, e4Qualification, Hockenheimring und MARKTFORM";
+  let footer = "Frontline of Innovation · in Zusammenarbeit mit School of Racing · mit freundlicher Unterstützung von KOS Klima, UNZER, billiger.de, ox8 Corporate Finance, COVADO, ROHDE BAIER, Motorworld Inn, e4Qualification, Hockenheimring und MARKTFORM";
   let blocks: Block[] = [];
   let gruss = GRUSS;
   let unsubscribe: string | undefined;

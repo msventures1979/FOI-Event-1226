@@ -1,7 +1,7 @@
 import Image from "next/image";
 
 /** Partnerleiste (weiße Logos auf Schwarz) – Startseite oben, Anmeldeformular */
-export const PARTNERS_TEXT = "School of Racing, KOS Klima, UNZER, billiger.de, ox8 Corporate Finance, COVADO, ROHDE BAIER, emodrom, e4Qualification, Hockenheimring und MARKTFORM";
+export const PARTNERS_TEXT = "School of Racing, KOS Klima, UNZER, billiger.de, ox8 Corporate Finance, COVADO, ROHDE BAIER, Motorworld Inn, e4Qualification, Hockenheimring und MARKTFORM";
 
 export function PartnerStrip({ label = "Möglich gemacht von unseren Partnern" }: { label?: string }) {
   return (
@@ -15,7 +15,7 @@ export function PartnerStrip({ label = "Möglich gemacht von unseren Partnern" }
         <a href="https://ox8-cf.com" target="_blank" rel="noopener noreferrer" className="group"><Image src="/images/ox8.png" alt="ox8 Corporate Finance" width={54} height={34} className="h-[34px] w-auto opacity-85 transition-opacity group-hover:opacity-100" /></a>
         <a href="https://covado.de/" target="_blank" rel="noopener noreferrer" className="group"><Image src="/images/covado.png" alt="COVADO Trusted Advisor" width={108} height={30} className="h-[30px] w-auto opacity-85 transition-opacity group-hover:opacity-100" /></a>
         <a href="https://rohdebaier.de/" target="_blank" rel="noopener noreferrer" className="group"><Image src="/images/rohde-baier.png" alt="ROHDE BAIER" width={152} height={16} className="h-[16px] w-auto opacity-85 transition-opacity group-hover:opacity-100" /></a>
-        <a href="https://eus.emodrom-group.com/" target="_blank" rel="noopener noreferrer" className="group"><Image src="/images/emodrom.png" alt="emodrom group" width={152} height={26} className="h-[26px] w-auto opacity-85 transition-opacity group-hover:opacity-100" /></a>
+        <a href="https://eus.emodrom-group.com/" target="_blank" rel="noopener noreferrer" className="group"><Image src="/images/motorworld-inn.png" alt="Motorworld Inn Hockenheimring" width={53} height={40} className="h-[26px] w-auto opacity-85 transition-opacity group-hover:opacity-100" /></a>
         <a href="https://e4qualification.com/" target="_blank" rel="noopener noreferrer" className="group"><Image src="/images/e4qualification.png" alt="e4Qualification" width={122} height={26} className="h-[26px] w-auto opacity-85 transition-opacity group-hover:opacity-100" /></a>
         <a href="https://www.hockenheimring.de/" target="_blank" rel="noopener noreferrer" className="group"><Image src="/images/hockenheimring.png" alt="Hockenheimring" width={144} height={26} className="h-[26px] w-auto opacity-85 transition-opacity group-hover:opacity-100" /></a>
         <a href="https://marktform.com/" target="_blank" rel="noopener noreferrer" className="group"><Image src="/images/marktform.png" alt="MARKTFORM" width={139} height={25} className="h-[25px] w-auto opacity-85 transition-opacity group-hover:opacity-100" /></a>
