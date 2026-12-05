@@ -42,6 +42,8 @@ export interface MailContext {
   interest?: { answer: string; mode: string; track_group: string; vehicle: string; waitlist?: number } | null;
   /** Einladung: false = direkt eingeladen, ohne Vormerkung über das Save the Date */
   vorgemerkt?: boolean;
+  /** Einladung: Gast hatte beim Save the Date nur „interessiert“ angegeben – persönliches Nachfassen */
+  nachfass?: boolean;
 }
 
 export interface RenderedMail {
@@ -238,11 +240,15 @@ export function renderMail(type: MailType, ctx: MailContext): RenderedMail {
     case "einladung": {
       // Erste Welle: Platz ist reserviert (status „angeboten“ mit Frist) – sonst normale Einladung
       const reserviert = g.status === "angeboten" && ctx.offerExpiresAt;
-      subject = reserviert ? "Ihr Platz ist reserviert: FOI Racing am 14. Dezember" : "Ihre Einladung: FOI Racing am 14. Dezember";
+      subject = reserviert
+        ? ctx.nachfass ? "Wir haben einen Platz für Sie: FOI Racing am 14. Dezember" : "Ihr Platz ist reserviert: FOI Racing am 14. Dezember"
+        : "Ihre Einladung: FOI Racing am 14. Dezember";
       preheader = reserviert ? "Jetzt verbindlich anmelden – Ihr persönlicher Link ist in dieser Mail." : "";
       blocks = reserviert
         ? [
-            ctx.vorgemerkt === false
+            ctx.nachfass
+              ? { p: "auf unser Save the Date hatten Sie uns geantwortet, dass Sie grundsätzlich Interesse haben. Ein paar Plätze haben wir noch – und wir würden uns sehr freuen, wenn Sie am 14. Dezember dabei sind: FOI Racing auf dem Hockenheimring, mit Runden auf der Strecke, Drift-Fahrten mit Profis am Steuer und einem Early Dinner in der Loge." }
+              : ctx.vorgemerkt === false
               ? { p: "wir möchten Sie ganz persönlich zu unserer Weihnachtsfeier der anderen Art einladen: FOI Racing auf dem Hockenheimring – mit Runden auf der Strecke, Drift-Fahrten mit Profis am Steuer und einem Early Dinner in der Loge." }
               : { p: "vielen Dank, dass Sie sich für unsere Weihnachtsfeier der anderen Art vorgemerkt haben. Jetzt wird es offiziell: Wir laden Sie herzlich ein zu FOI Racing auf dem Hockenheimring." },
             { facts: FAKTEN },
