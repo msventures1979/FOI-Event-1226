@@ -145,11 +145,14 @@ export async function processQueue(opts: { guestId?: string; max?: number } = {}
     }
 
     let vorgemerkt: boolean | undefined;
-    let nachfass: boolean | undefined;
+    let nachfass: boolean | "erneut" | undefined;
     if (job.type === "einladung") {
       const { data: vi } = await supa.from("event_interest").select("answer").eq("guest_id", job.guest_id).maybeSingle();
       vorgemerkt = !!vi && ["dabei", "interessiert"].includes(String((vi as { answer: string }).answer));
       nachfass = !!vi && String((vi as { answer: string }).answer) === "interessiert";
+      // Schon einmal eingeladen (z. B. Frist verstrichen) → Text „erneut“ statt Erst-Einladung
+      const { count: frueher } = await supa.from("email_log").select("id", { count: "exact", head: true }).eq("guest_id", job.guest_id).eq("type", "einladung").eq("status", "gesendet");
+      if ((frueher ?? 0) > 0) nachfass = "erneut";
     }
 
     let mail;

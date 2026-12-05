@@ -43,7 +43,7 @@ export interface MailContext {
   /** Einladung: false = direkt eingeladen, ohne Vormerkung über das Save the Date */
   vorgemerkt?: boolean;
   /** Einladung: Gast hatte beim Save the Date nur „interessiert“ angegeben – persönliches Nachfassen */
-  nachfass?: boolean;
+  nachfass?: boolean | "erneut";
 }
 
 export interface RenderedMail {
@@ -250,7 +250,9 @@ export function renderMail(type: MailType, ctx: MailContext): RenderedMail {
       preheader = reserviert ? (du ? "Jetzt verbindlich anmelden – dein persönlicher Link ist in dieser Mail." : "Jetzt verbindlich anmelden – Ihr persönlicher Link ist in dieser Mail.") : "";
       blocks = reserviert && du
         ? [
-            ctx.nachfass
+            ctx.nachfass === "erneut"
+              ? { p: "unsere Einladung zur Weihnachtsfeier der anderen Art ist vielleicht im Trubel untergegangen – die Anmeldefrist ist inzwischen abgelaufen. Ein paar Plätze haben wir aber noch, und wir würden uns sehr freuen, wenn du am 14. Dezember dabei bist: FOI Racing auf dem Hockenheimring, mit Runden auf der Strecke, Drift-Fahrten mit Profis am Steuer und einem Early Dinner in der Loge." }
+              : ctx.nachfass
               ? { p: "auf unser Save the Date hattest du uns geantwortet, dass du grundsätzlich Interesse hast. Ein paar Plätze haben wir noch – und wir würden uns sehr freuen, wenn du am 14. Dezember dabei bist: FOI Racing auf dem Hockenheimring, mit Runden auf der Strecke, Drift-Fahrten mit Profis am Steuer und einem Early Dinner in der Loge." }
               : { p: "wir möchten dich ganz persönlich zu unserer Weihnachtsfeier der anderen Art einladen: FOI Racing auf dem Hockenheimring – mit Runden auf der Strecke, Drift-Fahrten mit Profis am Steuer und einem Early Dinner in der Loge." },
             { facts: FAKTEN_DU },
@@ -264,7 +266,9 @@ export function renderMail(type: MailType, ctx: MailContext): RenderedMail {
           ]
         : reserviert
         ? [
-            ctx.nachfass
+            ctx.nachfass === "erneut"
+              ? { p: "unsere Einladung zur Weihnachtsfeier der anderen Art ist vielleicht im Trubel untergegangen – die Anmeldefrist ist inzwischen abgelaufen. Ein paar Plätze haben wir aber noch, und wir würden uns sehr freuen, wenn Sie am 14. Dezember dabei sind: FOI Racing auf dem Hockenheimring, mit Runden auf der Strecke, Drift-Fahrten mit Profis am Steuer und einem Early Dinner in der Loge." }
+              : ctx.nachfass
               ? { p: "auf unser Save the Date hatten Sie uns geantwortet, dass Sie grundsätzlich Interesse haben. Ein paar Plätze haben wir noch – und wir würden uns sehr freuen, wenn Sie am 14. Dezember dabei sind: FOI Racing auf dem Hockenheimring, mit Runden auf der Strecke, Drift-Fahrten mit Profis am Steuer und einem Early Dinner in der Loge." }
               : ctx.vorgemerkt === false
               ? { p: "wir möchten Sie ganz persönlich zu unserer Weihnachtsfeier der anderen Art einladen: FOI Racing auf dem Hockenheimring – mit Runden auf der Strecke, Drift-Fahrten mit Profis am Steuer und einem Early Dinner in der Loge." }
