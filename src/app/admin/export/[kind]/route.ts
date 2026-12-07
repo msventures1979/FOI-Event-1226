@@ -36,6 +36,17 @@ export async function GET(_req: Request, { params }: { params: Promise<{ kind: s
         r?.diet ?? "", r?.allergies ?? "", g.note,
       ]);
       break;
+    case "teilnehmer":
+      title = "Teilnehmer";
+      header = ["Start-Nr.", "Anrede", "Titel", "Vorname", "Nachname", "Unternehmen", "Position", "E-Mail", "Mobil", "Teilnahme", "Fahrzeug", "Kennzeichen", "Reifen", "Track-Erfahrung", "Führerschein seit", "Essen", "Allergien", "Anrede in Mails"];
+      body = rows
+        .filter(({ g }) => ACTIVE.includes(g.status))
+        .map(({ g, r }) => [
+          r?.start_number ?? "", g.salutation, g.title, g.first_name, g.last_name, g.company, g.position, g.email, r?.mobile ?? "", type(r),
+          [v(r, "marke"), v(r, "modell")].filter(Boolean).join(" "), v(r, "kennzeichen"), v(r, "reifen"), r?.experience ?? "", r?.license_since ?? "",
+          r?.diet ?? "", r?.allergies ?? "", g.du ? "Du" : "Sie",
+        ]);
+      break;
     case "fahrer":
       title = "Fahrerliste School of Racing";
       header = ["Startnummer", "Name", "Mobil", "Teilnahme", "Marke", "Modell", "Bereifung", "Kennzeichen", "Erfahrung", "Führerschein seit"];

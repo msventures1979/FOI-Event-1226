@@ -8,5 +8,7 @@ export async function GET(request: Request) {
     const supa = await authClient();
     await supa.auth.exchangeCodeForSession(code);
   }
-  return NextResponse.redirect(new URL("/admin", url.origin));
+  // Auf admin.… zurück zur Gästeliste (Startseite), sonst wie bisher in den Admin
+  const target = url.hostname.startsWith("admin.") ? "/" : "/admin";
+  return NextResponse.redirect(new URL(target, url.origin));
 }
