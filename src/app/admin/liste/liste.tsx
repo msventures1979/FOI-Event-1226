@@ -18,7 +18,7 @@ export type Row = {
   offer_expires_at: string | null;
   waitlist_position: number | null;
   bounced: boolean;
-  reg: { participation_type: string | null; requested_type: string | null; mobile: string; diet: string; start_number: number | null } | null;
+  reg: { participation_type: string | null; requested_type: string | null; mobile: string; diet: string; start_number: number | null; created_at: string | null } | null;
   interest: string | null;
 };
 
@@ -56,6 +56,7 @@ export function Liste({ rows, eventName, capacity, free, admin }: { rows: Row[];
   const router = useRouter();
   const [q, setQ] = useState("");
   const [filter, setFilter] = useState<Gruppe | "alle">("zugesagt");
+  const [sort, setSort] = useState<"neu" | "name">("neu");
   const [selId, setSelId] = useState<string | null>(null);
   const [neu, setNeu] = useState(false);
   const [toast, setToast] = useState<{ ok: boolean; msg: string } | null>(null);
@@ -72,7 +73,15 @@ export function Liste({ rows, eventName, capacity, free, admin }: { rows: Row[];
     return rows.filter((r) => `${r.first_name} ${r.last_name} ${r.company} ${r.email}`.toLowerCase().includes(term));
   }, [rows, q]);
   const count = (g: Gruppe | "alle") => (g === "alle" ? searched.length : searched.filter((r) => GRUPPE[r.status] === g).length);
-  const shown = searched.filter((r) => filter === "alle" || GRUPPE[r.status] === filter);
+  const byName = (a: Row, b: Row) => `${a.last_name} ${a.first_name}`.localeCompare(`${b.last_name} ${b.first_name}`, "de");
+  const shown = searched
+    .filter((r) => filter === "alle" || GRUPPE[r.status] === filter)
+    .sort((a, b) => (sort === "name" ? byName(a, b) : (b.reg?.created_at ?? "").localeCompare(a.reg?.created_at ?? "") || byName(a, b)));
+  const head = (key: "name" | "neu", label: string) => (
+    <button onClick={() => setSort(key)} className={`text-left uppercase tracking-[0.08em] hover:text-white ${sort === key ? "text-gold" : ""}`}>
+      {label} {sort === key ? (key === "neu" ? "↓" : "↑") : ""}
+    </button>
+  );
   const zu = rows.filter((r) => GRUPPE[r.status] === "zugesagt").length;
   const offen = rows.filter((r) => GRUPPE[r.status] === "offen").length;
   const sel = rows.find((r) => r.id === selId) ?? null;
@@ -136,9 +145,9 @@ export function Liste({ rows, eventName, capacity, free, admin }: { rows: Row[];
         </div>
 
         <div className="overflow-x-auto rounded-[10px] border border-line">
-          <div className="min-w-[720px]">
-            <div className="grid grid-cols-[2.4fr_1.3fr_1.5fr_0.5fr_0.5fr] gap-3 border-b border-line px-4 py-3 text-xs uppercase tracking-[0.08em] text-dim">
-              <span>Name</span><span>Teilnahme</span><span>Status</span><span>Nr.</span><span>Anrede</span>
+          <div className="min-w-[820px]">
+            <div className="grid grid-cols-[2.3fr_1.2fr_1.5fr_1fr_0.5fr_0.5fr] gap-3 border-b border-line px-4 py-3 text-xs uppercase tracking-[0.08em] text-dim">
+              {head("name", "Name")}<span>Teilnahme</span><span>Status</span>{head("neu", "Angemeldet")}<span>Nr.</span><span>Anrede</span>
             </div>
             {shown.map((r) => {
               const g = GRUPPE[r.status] ?? "keine";
@@ -147,7 +156,7 @@ export function Liste({ rows, eventName, capacity, free, admin }: { rows: Row[];
                 <button
                   key={r.id}
                   onClick={() => { setSelId(r.id); setNeu(false); }}
-                  className={`grid min-h-[56px] w-full grid-cols-[2.4fr_1.3fr_1.5fr_0.5fr_0.5fr] items-center gap-3 border-b border-[#1a1a1a] px-4 py-2.5 text-left hover:bg-[#151515] ${selId === r.id ? "bg-[#151515]" : ""}`}
+                  className={`grid min-h-[56px] w-full grid-cols-[2.3fr_1.2fr_1.5fr_1fr_0.5fr_0.5fr] items-center gap-3 border-b border-[#1a1a1a] px-4 py-2.5 text-left hover:bg-[#151515] ${selId === r.id ? "bg-[#151515]" : ""}`}
                 >
                   <span className="flex flex-col">
                     <span className="font-medium">{name(r)}</span>
@@ -158,6 +167,7 @@ export function Liste({ rows, eventName, capacity, free, admin }: { rows: Row[];
                     <span className={`rounded-full border px-2.5 py-0.5 text-xs ${BADGE[g]}`}>{LABEL[g]}</span>
                     {h && <span className="text-xs text-dim">{h}</span>}
                   </span>
+                  <span className="text-[14px] text-dim">{r.reg?.created_at ? fmt(r.reg.created_at) : "—"}</span>
                   <span className="text-dim">{r.reg?.start_number ?? "—"}</span>
                   <span className="text-dim">{r.du ? "Du" : "Sie"}</span>
                 </button>
