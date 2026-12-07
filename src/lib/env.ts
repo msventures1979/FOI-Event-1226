@@ -26,6 +26,10 @@ export const env = {
   get mailReplyTo() {
     return process.env.MAIL_REPLY_TO ?? "info@frontlineofinnovation.de";
   },
+  /** Blindkopie von Bestätigungen/Absagen an die Gastgeber; leer setzen zum Abschalten */
+  get mailCopyTo() {
+    return process.env.MAIL_COPY_TO ?? "info@frontlineofinnovation.de";
+  },
   get mailDailyLimit() {
     return Number(process.env.MAIL_DAILY_LIMIT ?? "100");
   },

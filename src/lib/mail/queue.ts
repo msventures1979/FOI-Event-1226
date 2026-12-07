@@ -6,6 +6,9 @@ import { buildIcs, buildTeaserIcs } from "@/lib/ics";
 import { renderMail, type MailType } from "@/lib/mail/templates";
 import type { Guest, Registration } from "@/lib/types";
 
+/** Diese Mails gehen zusätzlich als Blindkopie an MAIL_COPY_TO (Standard: info@). */
+const COPY_TYPES = new Set<string>(["bestaetigung", "absage", "warteliste", "platz_frei"]);
+
 /** Mails, die nur ein Mal pro Gast verschickt werden (außer manuell erzwungen). */
 const ONCE: MailType[] = ["interesse", "interesse_erinnerung", "save_the_date", "einladung", "erinnerung", "letzte_infos", "vorabend", "danke"];
 
@@ -192,6 +195,8 @@ export async function processQueue(opts: { guestId?: string; max?: number } = {}
     const res = await resend.emails.send({
       from: mail.from ?? env.mailFrom,
       to: job.to_email,
+      // Kopie an info@ für Zu-/Absagen u. Ä., damit beide Gastgeber alles sehen (keine Massenmails)
+      ...(COPY_TYPES.has(job.type) && env.mailCopyTo && env.mailCopyTo.toLowerCase() !== String(job.to_email).toLowerCase() ? { bcc: env.mailCopyTo } : {}),
       replyTo: env.mailReplyTo,
       subject: mail.subject,
       html: mail.html,
