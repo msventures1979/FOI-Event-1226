@@ -88,8 +88,9 @@ export async function saveGuest(p: GuestPatch): Promise<Result> {
 
 /**
  * Zusagen durch die Gastgeber – auch nach Anmeldeschluss und für zuvor Abgesagte.
- * Ablauf wie bisher von Hand: Platz kurz reservieren (Status „angeboten“), dann die
- * reguläre Anmeldefunktion register_guest (Startnummer, Status), dann Bestätigung.
+ * Neue Gäste: Platz kurz reservieren (Status „angeboten“), dann die reguläre
+ * Anmeldefunktion register_guest (Startnummer, Status). Gäste mit früherer Anmeldung
+ * (z. B. nach Absage): Anmeldung samt Startnummer wieder aktivieren. Dann Bestätigung.
  */
 export async function zusagen(id: string, type: string): Promise<Result> {
   await requireAdmin();
@@ -99,26 +100,30 @@ export async function zusagen(id: string, type: string): Promise<Result> {
   const pt = t(type, 10) as ParticipationType;
   if (!TYPES.includes(pt)) return { ok: false, msg: "Bitte Teilnahme wählen." };
 
-  const reserved = cur.g.status === "angeboten" && cur.g.offer_expires_at && new Date(cur.g.offer_expires_at) > new Date();
-  if (!reserved) {
-    await db()
-      .from("event_guests")
-      .update({ status: "angeboten", offer_expires_at: new Date(Date.now() + 60 * 60 * 1000).toISOString(), waitlist_position: null })
-      .eq("id", cur.g.id);
-  }
-  // Vorhandene Angaben (z. B. nach früherer Absage) mitgeben, damit register_guest sie nicht leert
-  const r = cur.reg;
-  const data: Record<string, unknown> = { participation_type: pt };
-  if (r) {
-    Object.assign(data, {
-      mobile: r.mobile, vehicle: r.vehicle, experience: r.experience, license_since: r.license_since, height_cm: r.height_cm,
-      diet: r.diet, allergies: r.allergies, companion: r.companion, extra_ride: r.extra_ride, consent_photo: r.consent_photo,
-    });
-  }
-  const { data: res, error } = await db().rpc("register_guest", { p_code: cur.g.code, p_data: data });
-  const result = (res as { result?: string } | null)?.result;
-  if (error || result !== "angemeldet") {
-    return { ok: false, msg: `Zusage hat nicht geklappt (${error?.message ?? result ?? "unbekannt"}). Bitte im Chat melden.` };
+  if (cur.reg) {
+    let nr = cur.reg.start_number as number | null;
+    if (!nr) {
+      const { data: top } = await db().from("event_registrations").select("start_number").eq("event_id", cur.g.event_id).order("start_number", { ascending: false, nullsFirst: false }).limit(1).maybeSingle();
+      nr = ((top?.start_number as number | null) ?? 0) + 1;
+    }
+    const { error: e1 } = await db().from("event_registrations").update({ participation_type: pt, requested_type: pt, start_number: nr }).eq("guest_id", cur.g.id);
+    const { error: e2 } = e1 ? { error: e1 } : await db().from("event_guests").update({ status: "angemeldet", offer_expires_at: null, waitlist_position: null }).eq("id", cur.g.id);
+    if (e1 || e2) return { ok: false, msg: `Zusage hat nicht geklappt (${(e1 ?? e2)?.message}). Bitte im Chat melden.` };
+  } else {
+    const reserved = cur.g.status === "angeboten" && cur.g.offer_expires_at && new Date(cur.g.offer_expires_at) > new Date();
+    if (!reserved) {
+      await db()
+        .from("event_guests")
+        .update({ status: "angeboten", offer_expires_at: new Date(Date.now() + 60 * 60 * 1000).toISOString(), waitlist_position: null })
+        .eq("id", cur.g.id);
+    }
+    const { data: res, error } = await db().rpc("register_guest", { p_code: cur.g.code, p_data: { participation_type: pt } });
+    const result = (res as { result?: string } | null)?.result;
+    if (error || result !== "angemeldet") {
+      // vorherigen Zustand wiederherstellen
+      if (!reserved) await db().from("event_guests").update({ status: cur.g.status, offer_expires_at: cur.g.offer_expires_at, waitlist_position: cur.g.waitlist_position }).eq("id", cur.g.id);
+      return { ok: false, msg: `Zusage hat nicht geklappt (${error?.message ?? result ?? "unbekannt"}). Bitte im Chat melden.` };
+    }
   }
   const ev = await getEvent();
   await sendNow(ev.id, cur.g.id, "bestaetigung");

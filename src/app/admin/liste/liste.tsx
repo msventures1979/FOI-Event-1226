@@ -62,7 +62,7 @@ export function Liste({ rows, eventName, capacity, free, admin }: { rows: Row[];
 
   useEffect(() => {
     if (!toast) return;
-    const id = setTimeout(() => setToast(null), 4500);
+    const id = setTimeout(() => setToast(null), toast.ok ? 4500 : 12000);
     return () => clearTimeout(id);
   }, [toast]);
 
