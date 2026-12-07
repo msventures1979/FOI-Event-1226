@@ -79,7 +79,10 @@ export function Liste({ rows, eventName, capacity, free, admin }: { rows: Row[];
 
   const after = (r: Result) => {
     setToast(r);
-    if (r.ok) router.refresh();
+    if (!r.ok) return;
+    // außerhalb der laufenden Transition neu laden (sonst bleibt die Liste nach Mail-Aktionen stehen)
+    setTimeout(() => router.refresh(), 0);
+    setTimeout(() => router.refresh(), 1500);
   };
 
   return (

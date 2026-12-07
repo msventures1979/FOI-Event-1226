@@ -196,6 +196,8 @@ export async function verlauf(id: string): Promise<{ d: string; t: string }[]> {
       .filter((l) => STATUS_TEXT[l.to_status] || l.to_status === "bearbeitet" || String(l.to_status).startsWith("email:"))
       .map((l) => ({ at: l.created_at as string, t: STATUS_TEXT[l.to_status] ?? (l.to_status === "bearbeitet" ? "Angaben geändert" : "E-Mail-Adresse geändert") })),
   ].sort((a, b) => a.at.localeCompare(b.at));
+  // Beim Zusagen durch uns wird der Platz intern kurz „angeboten“ – das nicht anzeigen
+  const shown = items.filter((i, n) => !(i.t === "Platz angeboten" && items.slice(n + 1).some((x) => x.t === "Zugesagt" && Date.parse(x.at) - Date.parse(i.at) < 120_000)));
   const fmt = new Intl.DateTimeFormat("de-DE", { timeZone: "Europe/Berlin", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
-  return items.map((i) => ({ d: fmt.format(new Date(i.at)).replace(",", ","), t: i.t }));
+  return shown.map((i) => ({ d: fmt.format(new Date(i.at)), t: i.t }));
 }
