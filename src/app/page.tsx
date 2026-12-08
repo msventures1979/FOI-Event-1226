@@ -12,7 +12,7 @@ const FAQ: { q: string; a: string }[] = [
   { q: "Was brauche ich für die Fahrt mit dem eigenen Wagen?", a: "Für die Fahrt mit dem eigenen Wagen füllen Sie vorab eine Verzichtserklärung der School of Racing aus. Die Unterlagen dazu erhalten Sie nach Ihrer Anmeldung, zusammen mit allen Hinweisen zu Fahrzeug und Ausrüstung." },
   { q: "Bin ich versichert?", a: "Wer mit dem eigenen Wagen fährt, unterzeichnet vorab eine Verzichtserklärung der School of Racing; sie kommt nach der Anmeldung. Bitte prüfen Sie außerdem, ob Ihre Kfz-Versicherung Fahrten auf der Rennstrecke abdeckt – das ist meist nicht der Fall." },
   { q: "Was passiert bei Regen oder Schnee?", a: "Darüber informieren wir Sie rechtzeitig vor dem Termin." },
-  { q: "Was ziehe ich an?", a: "Für die Strecke warme, wetterfeste Kleidung – es ist Dezember. Alles Weitere zum Abend geben wir rechtzeitig bekannt." },
+  { q: "Was ziehe ich an?", a: "Business Casual, gern sportlich – die Krawatte darf zu Hause bleiben. Für den Nachmittag an der Strecke empfehlen wir warme, wetterfeste Kleidung, es ist Dezember." },
   { q: "Wie komme ich hin, wo parke ich?", a: "Der Hockenheimring liegt Am Motodrom, 68766 Hockenheim. Treffpunkt und Parken geben wir rechtzeitig vor dem Termin bekannt." },
   { q: "Kann ich eine Begleitung mitbringen?", a: "Die Einladung gilt persönlich. Wenn Sie eine Begleitung mitbringen möchten, schreiben Sie uns bitte vorab an info@frontlineofinnovation.de." },
   {
@@ -52,7 +52,7 @@ export default async function Home() {
             <dl className="grid grid-cols-2">
               <Stat value={showFree ? `${slots!.free}` : "100"} label={showFree ? "Plätze noch frei" : "Plätze, nicht mehr"} border="br" />
               <Stat value="3" label="Arten, dabei zu sein" border="b" />
-              <Stat value="1" label="Charity-Auktion für den guten Zweck" border="r" />
+              <Stat value="3" label="Lose für den guten Zweck" border="r" />
               <Stat value="11" label="Partner, die den Tag möglich machen" gold />
             </dl>
           </div>
@@ -63,15 +63,18 @@ export default async function Home() {
       <section aria-label="Partner" className="border-b border-line bg-[#050505]">
         <div className="mx-auto max-w-[1240px] px-6 py-7">
           <div className="flex flex-wrap items-center justify-center gap-x-10 gap-y-7 lg:gap-x-12">
-            <span className="w-full font-display text-xs uppercase tracking-[0.22em] text-gold">Partner</span>
+            <div className="flex w-full flex-col items-center gap-3 border-b border-line pb-6">
+              <span className="font-display text-xs uppercase tracking-[0.22em] text-gold">Hauptsponsor</span>
+              <a href="https://kosklima.de" target="_blank" rel="noopener noreferrer" className="group"><Image src="/images/kos-klima.png" alt="KOS Klima" width={236} height={40} className="h-10 w-auto opacity-95 transition-opacity group-hover:opacity-100" /></a>
+            </div>
+            <span className="w-full text-center font-display text-xs uppercase tracking-[0.22em] text-gold">Partner</span>
             <a href="https://www.school-of-racing.de" target="_blank" rel="noopener noreferrer" className="group"><Image src="/images/school-of-racing.png" alt="School of Racing" width={54} height={44} unoptimized className="h-[44px] w-auto opacity-85 transition-opacity group-hover:opacity-100" /></a>
-            <a href="https://kosklima.de" target="_blank" rel="noopener noreferrer" className="group"><Image src="/images/kos-klima.png" alt="KOS Klima" width={118} height={20} className="h-5 w-auto opacity-85 transition-opacity group-hover:opacity-100" /></a>
             <a href="https://www.unzer.com/de/" target="_blank" rel="noopener noreferrer" className="group"><Image src="/images/unzer.png" alt="UNZER" width={97} height={22} className="h-[22px] w-auto opacity-85 transition-opacity group-hover:opacity-100" /></a>
             <a href="https://www.billiger.de" target="_blank" rel="noopener noreferrer" className="group"><Image src="/images/billiger.png" alt="billiger.de" width={79} height={26} className="h-[26px] w-auto opacity-85 transition-opacity group-hover:opacity-100" /></a>
             <a href="https://ox8-cf.com" target="_blank" rel="noopener noreferrer" className="group"><Image src="/images/ox8.png" alt="ox8 Corporate Finance" width={54} height={34} className="h-[34px] w-auto opacity-85 transition-opacity group-hover:opacity-100" /></a>
             <a href="https://covado.de/" target="_blank" rel="noopener noreferrer" className="group"><Image src="/images/covado.png" alt="COVADO Trusted Advisor" width={108} height={30} className="h-[30px] w-auto opacity-85 transition-opacity group-hover:opacity-100" /></a>
             <a href="https://rohdebaier.de/" target="_blank" rel="noopener noreferrer" className="group"><Image src="/images/rohde-baier.png" alt="ROHDE BAIER" width={152} height={16} className="h-[16px] w-auto opacity-85 transition-opacity group-hover:opacity-100" /></a>
-            <a href="https://eus.emodrom-group.com/" target="_blank" rel="noopener noreferrer" className="group"><Image src="/images/motorworld-inn.png" alt="Motorworld Inn Hockenheimring" width={53} height={40} unoptimized className="h-[40px] w-auto opacity-85 transition-opacity group-hover:opacity-100" /></a>
+            <a href="https://hockenheimring.motorworld-inn.de/" target="_blank" rel="noopener noreferrer" className="group"><Image src="/images/motorworld-inn.png" alt="Motorworld Inn Hockenheimring" width={53} height={40} unoptimized className="h-[40px] w-auto opacity-85 transition-opacity group-hover:opacity-100" /></a>
             <a href="https://e4qualification.com/" target="_blank" rel="noopener noreferrer" className="group"><Image src="/images/e4qualification.png" alt="e4Qualification" width={122} height={26} className="h-[26px] w-auto opacity-85 transition-opacity group-hover:opacity-100" /></a>
             <a href="https://www.hockenheimring.de/" target="_blank" rel="noopener noreferrer" className="group"><Image src="/images/hockenheimring.png" alt="Hockenheimring" width={144} height={26} className="h-[26px] w-auto opacity-85 transition-opacity group-hover:opacity-100" /></a>
             <a href="https://marktform.com/" target="_blank" rel="noopener noreferrer" className="group"><Image src="/images/marktform.png" alt="MARKTFORM" width={139} height={25} className="h-[25px] w-auto opacity-85 transition-opacity group-hover:opacity-100" /></a>
@@ -161,17 +164,18 @@ export default async function Home() {
       <section aria-labelledby="auktion-h" className="mx-auto max-w-[1240px] px-6 py-[72px]">
         <div className="mb-10 flex flex-wrap items-end justify-between gap-6">
           <div>
-            <p className="eyebrow mb-3">Charity-Auktion</p>
-            <h2 id="auktion-h" className="h-section">Ein Los für den guten Zweck</h2>
+            <p className="eyebrow mb-3">Charity-Auktion · beim Early Dinner</p>
+            <h2 id="auktion-h" className="h-section">Drei Lose für den guten Zweck</h2>
           </div>
-          <p className="max-w-[460px] text-base leading-relaxed text-muted">
-            Während des Dinners versteigern wir ein Werk von Horst Hamann. Der Erlös geht vollständig an einen regionalen gemeinnützigen Verein. Geboten wird vor Ort.
+          <p className="max-w-[480px] text-base leading-relaxed text-muted">
+            Maik Käbisch versteigert drei besondere Lose. Der Erlös geht je zur Hälfte an den Förderverein der Marie-Marcks-Schule in Heidelberg und an die Freezone Straßenkids in Mannheim. Geboten wird vor Ort mit Bieterkarte und Startnummer; wer ein Los ersteigert, erhält eine Spendenquittung.
           </p>
         </div>
-        <div className="max-w-[720px]">
-          <Lot n="1" title="Horst Hamann" text="Ein Werk des Mannheimer Fotografen, bekannt für seine Serie „New York Vertical“." image="/images/horst-hamann.jpg" alt="Porträt des Fotografen Horst Hamann" />
+        <div className="grid gap-6 md:grid-cols-3">
+          <Lot n="1" title="Horst Hamann" sub="Empire State Building, signiert" text="Eine signierte Luftaufnahme des Empire State Building aus dem Bildband „ANY – Absolute New York“. Der Mannheimer Fotograf ist am Abend selbst da und erzählt die Geschichte hinter dem Bild." image="/images/los-hamann.jpg" alt="Luftaufnahme des Empire State Building in Schwarz-Weiß. Foto: Horst Hamann" />
+          <Lot n="2" title="Palazzo Mannheim" sub="Ein Abend für 10 Personen" text="Ein 10er-Tisch in der Manege des Palazzo Mannheim an einem Freitag- oder Samstagabend zwischen Januar und März 2027 – für das Team, die Familie oder die besten Kunden." image="/images/los-palazzo.png" alt="Logo des Palazzo Mannheim" logo />
+          <Lot n="3" title="Christian Borth" sub="„A Study in Contrast“" text="Ein Konzeptauto in der Steilkurve von Sitges-Terramar bei Barcelona, in Schwarz-Weiß – vom Mannheimer Fotografen, der unter anderem für Ferrari und Mercedes-Benz fotografiert." image="/images/los-christian-borth.jpg" alt="Konzeptauto in der Steilkurve von Sitges-Terramar, Schwarz-Weiß. Foto: Christian Borth" />
         </div>
-        <p className="mt-4 text-[13px] text-dim">Unter Vorbehalt – Details sind noch in Klärung.</p>
       </section>
 
       {/* Ort */}
@@ -254,15 +258,18 @@ export default async function Home() {
       <section aria-labelledby="partner-h" className="mx-auto max-w-[1240px] px-6 py-16">
         <h2 id="partner-h" className="mb-2 text-center font-display text-sm font-medium uppercase tracking-[0.24em] text-gold">Partner</h2>
         <p className="mb-8 text-center text-base text-muted">Dieser Tag wird von unseren Partnern getragen. Für Sie ist er kostenfrei.</p>
-        <div className="flex flex-wrap justify-center gap-4 md:gap-6 [&>*]:basis-[calc((100%-2rem)/3)] md:[&>*]:basis-[calc((100%-7.5rem)/6)] [&_img]:max-w-full [&_img]:object-contain">
+        <a href="https://kosklima.de" target="_blank" rel="noopener noreferrer" className="group mb-6 flex flex-col items-center gap-5 border border-gold/60 px-6 py-9">
+          <span className="font-display text-xs uppercase tracking-[0.24em] text-gold">Hauptsponsor</span>
+          <Image src="/images/kos-klima.png" alt="KOS Klima" width={353} height={60} className="h-[48px] w-auto opacity-95 transition-opacity group-hover:opacity-100 md:h-[60px]" />
+        </a>
+        <div className="flex flex-wrap justify-center gap-4 md:gap-6 [&>*]:basis-[calc((100%-2rem)/3)] md:[&>*]:basis-[calc((100%-6rem)/5)] [&_img]:max-w-full [&_img]:object-contain">
           <PartnerTile><a href="https://www.school-of-racing.de" target="_blank" rel="noopener noreferrer" className="group"><Image src="/images/school-of-racing.png" alt="School of Racing" width={93} height={76} unoptimized className="h-[76px] w-auto opacity-90 transition-opacity group-hover:opacity-100" /></a></PartnerTile>
-          <PartnerTile><a href="https://kosklima.de" target="_blank" rel="noopener noreferrer" className="group"><Image src="/images/kos-klima.png" alt="KOS Klima" width={153} height={26} className="h-[26px] w-auto opacity-90 transition-opacity group-hover:opacity-100" /></a></PartnerTile>
           <PartnerTile><a href="https://www.unzer.com/de/" target="_blank" rel="noopener noreferrer" className="group"><Image src="/images/unzer.png" alt="UNZER" width={123} height={28} className="h-7 w-auto opacity-90 transition-opacity group-hover:opacity-100" /></a></PartnerTile>
           <PartnerTile><a href="https://www.billiger.de" target="_blank" rel="noopener noreferrer" className="group"><Image src="/images/billiger.png" alt="billiger.de" width={103} height={34} className="h-[34px] w-auto opacity-90 transition-opacity group-hover:opacity-100" /></a></PartnerTile>
           <PartnerTile><a href="https://ox8-cf.com" target="_blank" rel="noopener noreferrer" className="group"><Image src="/images/ox8.png" alt="ox8 Corporate Finance" width={73} height={46} className="h-[46px] w-auto opacity-90 transition-opacity group-hover:opacity-100" /></a></PartnerTile>
           <PartnerTile><a href="https://covado.de/" target="_blank" rel="noopener noreferrer" className="group"><Image src="/images/covado.png" alt="COVADO Trusted Advisor" width={144} height={40} className="h-[40px] w-auto opacity-90 transition-opacity group-hover:opacity-100" /></a></PartnerTile>
           <PartnerTile><a href="https://rohdebaier.de/" target="_blank" rel="noopener noreferrer" className="group"><Image src="/images/rohde-baier.png" alt="ROHDE BAIER" width={133} height={14} className="h-[14px] w-auto opacity-90 transition-opacity group-hover:opacity-100" /></a></PartnerTile>
-          <PartnerTile><a href="https://eus.emodrom-group.com/" target="_blank" rel="noopener noreferrer" className="group"><Image src="/images/motorworld-inn.png" alt="Motorworld Inn Hockenheimring" width={101} height={76} unoptimized className="h-[68px] w-auto opacity-90 transition-opacity group-hover:opacity-100" /></a></PartnerTile>
+          <PartnerTile><a href="https://hockenheimring.motorworld-inn.de/" target="_blank" rel="noopener noreferrer" className="group"><Image src="/images/motorworld-inn.png" alt="Motorworld Inn Hockenheimring" width={101} height={76} unoptimized className="h-[68px] w-auto opacity-90 transition-opacity group-hover:opacity-100" /></a></PartnerTile>
           <PartnerTile><a href="https://e4qualification.com/" target="_blank" rel="noopener noreferrer" className="group"><Image src="/images/e4qualification.png" alt="e4Qualification" width={159} height={34} className="h-[34px] w-auto opacity-90 transition-opacity group-hover:opacity-100" /></a></PartnerTile>
           <PartnerTile><a href="https://www.hockenheimring.de/" target="_blank" rel="noopener noreferrer" className="group"><Image src="/images/hockenheimring.png" alt="Hockenheimring" width={189} height={34} className="h-[34px] w-auto opacity-90 transition-opacity group-hover:opacity-100" /></a></PartnerTile>
           <PartnerTile><a href="https://marktform.com/" target="_blank" rel="noopener noreferrer" className="group"><Image src="/images/marktform.png" alt="MARKTFORM" width={178} height={32} className="h-[32px] w-auto opacity-90 transition-opacity group-hover:opacity-100" /></a></PartnerTile>
@@ -349,15 +356,16 @@ function TypeCard({ type, image, alt, foot, free, gold = false }: { type: "own" 
   );
 }
 
-function Lot({ n, title, text, image, alt }: { n: string; title: string; text: string; image: string; alt: string }) {
+function Lot({ n, title, sub, text, image, alt, logo = false }: { n: string; title: string; sub: string; text: string; image: string; alt: string; logo?: boolean }) {
   return (
-    <article className="grid border border-line-strong sm:grid-cols-[280px_1fr]">
-      <div className="relative aspect-[642/900] w-full">
-        <Image src={image} alt={alt} fill sizes="(min-width:640px) 280px, 100vw" className="photo object-cover object-top" />
+    <article className="flex flex-col border border-line-strong bg-card">
+      <div className={`relative aspect-[4/5] w-full ${logo ? "bg-[#141414]" : ""}`}>
+        <Image src={image} alt={alt} fill sizes="(min-width:768px) 33vw, 100vw" className={logo ? "object-contain p-10" : "photo object-cover object-center"} />
       </div>
-      <div className="flex flex-col gap-2.5 p-7">
+      <div className="flex flex-col gap-2 p-7">
         <span className="font-display text-sm tracking-[0.2em] text-dim">LOS {n}</span>
-        <h3 className="font-display text-[28px] font-semibold uppercase">{title}</h3>
+        <h3 className="font-display text-[28px] font-semibold uppercase leading-tight">{title}</h3>
+        <p className="text-[15px] font-semibold text-gold">{sub}</p>
         <p className="text-[15px] leading-relaxed text-[#c4c4c4]">{text}</p>
       </div>
     </article>

@@ -27,7 +27,7 @@ export const MAIL_LABEL: Record<MailType, string> = {
   warteliste: "5 · Warteliste",
   platz_frei: "6 · Platz frei geworden",
   absage: "7 · Absagebestätigung",
-  letzte_infos: "8 · Letzte Infos + bestätigen",
+  letzte_infos: "8 · Ablauf & Charity-Auktion",
   vorabend: "9 · Am Montag geht es los",
   danke: "10 · Danke & Fotos",
 };
@@ -80,7 +80,7 @@ export const PARTNERS: { name: string; href: string; logo: string; w: number; h:
   { name: "ox8 Corporate Finance", href: "https://ox8-cf.com", logo: "ox8-k5.png", w: 71, h: 56 },
   { name: "COVADO", href: "https://covado.de/", logo: "covado-k5.png", w: 116, h: 56 },
   { name: "ROHDE BAIER", href: "https://rohdebaier.de/", logo: "rohde-baier-k5.png", w: 124, h: 56 },
-  { name: "Motorworld Inn Hockenheimring", href: "https://eus.emodrom-group.com/", logo: "motorworld-inn-k5.png", w: 72, h: 56 },
+  { name: "Motorworld Inn Hockenheimring", href: "https://hockenheimring.motorworld-inn.de/", logo: "motorworld-inn-k5.png", w: 72, h: 56 },
   { name: "e4Qualification", href: "https://e4qualification.com/", logo: "e4qualification-k5.png", w: 118, h: 56 },
   { name: "Hockenheimring", href: "https://www.hockenheimring.de/", logo: "hockenheimring-k5.png", w: 118, h: 56 },
   { name: "MARKTFORM", href: "https://marktform.com/", logo: "marktform-k5.png", w: 118, h: 56 },
@@ -105,6 +105,7 @@ type Block =
   | { ps: string }
   | { hero: { kicker: string; line1: string; line2: string; image?: string; href?: string } }
   | { facts: string }
+  | { h: string }
   | { partners: true }
   | { code: string }
   | { buttons: { label: string; href: string; primary?: boolean; subtle?: boolean }[] };
@@ -388,16 +389,37 @@ export function renderMail(type: MailType, ctx: MailContext): RenderedMail {
         { p: "Wir freuen uns, Sie bei einer der nächsten Runden der Frontline of Innovation zu sehen." },
       ];
       break;
-    case "letzte_infos":
-      subject = "In einer Woche: FOI Racing am 14. Dezember";
+    case "letzte_infos": {
+      const S = du
+        ? { ihr: "Deine", sie: "du", Sie: "Du", ihnen: "dir", Ihnen: "Dir", ihren: "deinen", seien: "sei", sagen: "sag", koennen: "kannst", finden: "findest", erhalten: "Wer ein Los ersteigert, erhält eine Spendenquittung." }
+        : { ihr: "Ihre", sie: "Sie", Sie: "Sie", ihnen: "Ihnen", Ihnen: "Ihnen", ihren: "Ihren", seien: "seien Sie", sagen: "sagen Sie", koennen: "können Sie", finden: "finden Sie", erhalten: "Wer ein Los ersteigert, erhält eine Spendenquittung." };
+      subject = du ? "FOI Racing am Montag: Dein Ablauf und die Charity-Auktion" : "FOI Racing am Montag: Ihr Ablauf und die Charity-Auktion";
+      preheader = "Am 14. Dezember am Hockenheimring – Ablauf, drei Auktionslose und alles Wichtige auf einen Blick.";
       blocks = [
-        { p: "in einer Woche sehen wir uns auf dem Hockenheimring." },
-        { facts: `Ankunft ${ankunft(ctx.participationType)} · Treffpunkt [Eingang] · Parken [Hinweis]\nIhre Teilnahme: ${art}` },
-        { p: "Bitte denken Sie an [warme, wetterfeste Kleidung; Helm/Reifen bei eigenem Wagen].." },
-        { p: "Bitte bestätigen Sie kurz, dass es bei Ihrer Teilnahme bleibt. Bitte geben Sie uns bis zum 10. Dezember Bescheid." },
-        { buttons: [{ label: "Ich bin dabei", href: `${verwalten}?bestaetigen=1`, primary: true }, { label: "Ich muss leider absagen", href: `${verwalten}?absagen=1` }] },
+        { p: `am Montag ist es so weit: Wir sehen uns am Hockenheimring – diesmal nicht zum klassischen FOI-Dinner, sondern zu einer Weihnachtsfeier der anderen Art. Damit ${S.sie} gut planen ${du ? "kannst" : "können"}, hier ${du ? "dein" : "Ihr"} Ablauf auf einen Blick.` },
+        { facts: `${S.ihr} Teilnahme: ${art}\nMontag, 14. Dezember 2026 · Hockenheimring, Am Motodrom, 68766 Hockenheim\n\n${ablauf(ctx.participationType).join("\n")}` },
+        { p: ctx.participationType === "dinner"
+            ? "Dresscode: Business Casual, gern sportlich – Krawatte darf zu Hause bleiben."
+            : `Dresscode: Business Casual, gern sportlich – Krawatte darf zu Hause bleiben. Für den Nachmittag an der Strecke ${du ? "pack" : "packen Sie"} bitte warme, wetterfeste Kleidung ein.` },
+        { h: "Ein Abend für den guten Zweck" },
+        { p: "Beim Early Dinner versteigert Maik Käbisch drei besondere Lose:" },
+        { facts: [
+            "**Horst Hamann** – eine signierte Luftaufnahme des Empire State Building. Der Mannheimer Fotograf ist selbst da und erzählt die Geschichte hinter dem Bild.",
+            "",
+            "**Palazzo Mannheim** – ein 10er-Tisch in der Manege, für das Team, die Familie oder die besten Kunden.",
+            "",
+            "**Christian Borth** – „A Study in Contrast“: ein Konzeptauto in der Steilkurve von Sitges-Terramar, in Schwarz-Weiß.",
+          ].join("\n") },
+        { p: `Der Erlös geht je zur Hälfte an den Förderverein der Marie-Marcks-Schule in Heidelberg und an die Freezone Straßenkids in Mannheim. Geboten wird ganz einfach mit der Bieterkarte und ${du ? "deiner" : "Ihrer"} Startnummer. ${S.erhalten}` },
+        { p: `Programm, Anfahrt und häufige Fragen ${S.finden} auf racing.frontlineofinnovation.de.` },
+        { buttons: [{ label: "Programm & Anfahrt ansehen", href: ctx.siteUrl, primary: true }] },
+        { partners: true },
+        { p: `Sollte ${S.ihnen} doch etwas dazwischenkommen, ${S.sagen} bitte kurz über den Link ab. Dann geben wir ${S.ihren} Platz an einen Gast von der Warteliste weiter.` },
+        { buttons: [{ label: "Ich kann leider doch nicht dabei sein", href: `${verwalten}?absagen=1` }] },
+        { p: du ? "Wir freuen uns auf dich!" : "Wir freuen uns auf Sie!" },
       ];
       break;
+    }
     case "vorabend":
       subject = "Am Montag geht es los: FOI Racing";
       blocks = [
@@ -446,7 +468,8 @@ function toText(anrede: string, blocks: Block[], gruss = GRUSS): string {
   const parts = hero ? [`${hero.hero.kicker.toUpperCase()}\n${hero.hero.line1} ${hero.hero.line2}`, anrede] : [anrede];
   for (const b of blocks) {
     if ("p" in b) parts.push(b.p);
-    if ("facts" in b) parts.push(b.facts);
+    if ("facts" in b) parts.push(b.facts.replace(/\*\*/g, ""));
+    if ("h" in b) parts.push(b.h.toUpperCase());
     if ("partners" in b) parts.push("Möglich gemacht von unseren Partnern:\n" + PARTNERS.map((x) => `${x.name}: ${x.href}`).join("\n"));
     if ("code" in b) parts.push(`Ihr persönlicher Code: ${b.code}`);
     if ("buttons" in b) parts.push(b.buttons.map((x) => `${x.label}: ${x.href}`).join("\n"));
@@ -524,21 +547,28 @@ function toHtml(anrede: string, blocks: Block[], siteUrl: string, preheader = ""
   const body = blocks
     .filter((b) => !("hero" in b) && !("ps" in b))
     .map((b) => {
-      if ("p" in b) return `<p style="margin:0 0 16px">${esc(b.p)}</p>`;
+      if ("p" in b) return `<p style="margin:0 0 16px">${esc(b.p).replace("racing.frontlineofinnovation.de", '<a href="https://racing.frontlineofinnovation.de" style="color:#E6941A;text-decoration:underline">racing.frontlineofinnovation.de</a>')}</p>`;
+      if ("h" in b) return `<p style="margin:28px 0 10px;font-size:12px;letter-spacing:2px;text-transform:uppercase;font-weight:bold;color:#E6941A">${esc(b.h)}</p>`;
       if ("facts" in b)
-        return `<p style="margin:0 0 16px;padding:14px 16px;border-left:3px solid #E6941A;background:#f6f6f4;font-size:15px">${esc(b.facts).replace(/\n/g, "<br>")}</p>`;
-      if ("partners" in b)
-        return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:8px 0 24px;border-top:1px solid #e5e5e5;border-bottom:1px solid #e5e5e5"><tr><td style="padding:16px 0 6px;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#E6941A">Möglich gemacht von unseren Partnern</td></tr><tr><td style="padding:6px 0 14px">${[PARTNERS.slice(0, 4), PARTNERS.slice(4, 8), PARTNERS.slice(8)]
+        return `<p style="margin:0 0 16px;padding:14px 16px;border-left:3px solid #E6941A;background:#f6f6f4;font-size:15px">${esc(b.facts).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/\n/g, "<br>")}</p>`;
+      if ("partners" in b) {
+        const cellHtml = (x: (typeof PARTNERS)[number], pct: number, w: number) =>
+          `<td width="${pct}%" align="center" valign="middle" style="padding:8px 3px"><a href="${esc(x.href)}" style="display:block;margin:0 auto;width:${Math.min(100, Math.round((w / 130) * 100))}%;max-width:${w}px;text-decoration:none;background:#ffffff;border-radius:3px"><img src="${esc(siteUrl)}/images/mail/${x.logo}" width="${w}" alt="${esc(x.name)}" style="display:block;border:0;border-radius:3px;width:100%;max-width:${w}px;height:auto"></a></td>`;
+        const main = PARTNERS.find((x) => x.name === "KOS Klima");
+        const rest = PARTNERS.filter((x) => x !== main);
+        const rows = [rest.slice(0, 4), rest.slice(4, 7), rest.slice(7)].filter((r) => r.length);
+        const mainHtml = main
+          ? `<tr><td align="center" style="padding:4px 0 2px;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#999">Hauptsponsor</td></tr><tr><td align="center" style="padding:4px 0 10px"><a href="${esc(main.href)}" style="display:inline-block;text-decoration:none"><img src="${esc(siteUrl)}/images/mail/kos-klima.png" width="250" alt="${esc(main.name)}" style="display:block;border:0;width:250px;max-width:70%;height:auto;margin:6px auto 8px"></a></td></tr>`
+          : "";
+        return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:8px 0 24px;border-top:1px solid #e5e5e5;border-bottom:1px solid #e5e5e5"><tr><td style="padding:16px 0 10px;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#E6941A">Möglich gemacht von unseren Partnern</td></tr>${mainHtml}<tr><td style="padding:6px 0 14px">${rows
           .map(
             (row) =>
               `<table role="presentation" align="center" width="${row.length * 25}%" cellpadding="0" cellspacing="0" style="table-layout:fixed;margin:0 auto"><tr>${row
-                .map(
-                  (x) =>
-                    `<td width="${Math.round(100 / row.length)}%" align="center" valign="middle" style="padding:8px 3px"><a href="${esc(x.href)}" style="display:block;margin:0 auto;width:${Math.min(100, Math.round((x.w / 130) * 100))}%;max-width:${x.w}px;text-decoration:none;background:#ffffff;border-radius:3px"><img src="${esc(siteUrl)}/images/mail/${x.logo}" width="${x.w}" alt="${esc(x.name)}" style="display:block;border:0;border-radius:3px;width:100%;max-width:${x.w}px;height:auto"></a></td>`,
-                )
+                .map((x) => cellHtml(x, Math.round(100 / row.length), x.w))
                 .join("")}</tr></table>`,
           )
           .join("")}</td></tr></table>`;
+      }
       if ("code" in b)
         return `<p style="margin:0 0 16px">Ihr persönlicher Code:<br><span style="display:inline-block;margin-top:6px;padding:8px 14px;background:#000;color:#fff;font-family:'Courier New',monospace;font-size:20px;letter-spacing:3px">${esc(b.code)}</span></p>`;
       if (!("buttons" in b)) return "";
@@ -559,7 +589,7 @@ function toHtml(anrede: string, blocks: Block[], siteUrl: string, preheader = ""
 ${preheader ? `<div style="display:none;max-height:0;overflow:hidden;opacity:0;color:#efefed">${esc(preheader)}</div>` : ""}
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#efefed"><tr><td align="center" style="padding:24px 12px">
 <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;background:#ffffff">
-<tr><td style="background:#000;padding:22px 28px"><img src="${siteUrl}/images/foi-logo.png" alt="Frontline of Innovation" height="36" style="display:block;height:36px"></td></tr>
+<tr><td style="background:#000;padding:${neutral ? "22px 28px" : "16px 28px"}"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td valign="middle"><img src="${siteUrl}/images/foi-logo.png" alt="Frontline of Innovation" height="36" style="display:block;height:36px"></td>${neutral ? "" : `<td valign="middle" align="right"><a href="https://www.school-of-racing.de" style="display:inline-block;text-decoration:none"><img src="${siteUrl}/images/mail/school-of-racing-header.png" alt="School of Racing" width="64" height="52" style="display:block;border:0;width:64px;height:52px"></a></td>`}</tr></table></td></tr>
 ${hero}
 ${neutral ? `<tr><td style="height:4px;background:#E6941A;line-height:4px;font-size:0">&nbsp;</td></tr>` : `<tr><td style="height:6px;background:repeating-linear-gradient(90deg,#000 0 6px,#fff 6px 12px)"></td></tr>`}
 <tr><td style="padding:28px 28px 8px;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.55;color:#1a1a1a">
