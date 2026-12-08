@@ -9,8 +9,8 @@ export const revalidate = 60;
 
 const FAQ: { q: string; a: string }[] = [
   { q: "Was kostet die Teilnahme?", a: "Nichts. Die Partner des Tages übernehmen die Kosten." },
-  { q: "Was brauche ich für die Fahrt mit dem eigenen Wagen?", a: "Für die Fahrt mit dem eigenen Wagen füllen Sie vorab eine Verzichtserklärung der School of Racing aus. Die Unterlagen dazu erhalten Sie nach Ihrer Anmeldung, zusammen mit allen Hinweisen zu Fahrzeug und Ausrüstung." },
-  { q: "Bin ich versichert?", a: "Wer mit dem eigenen Wagen fährt, unterzeichnet vorab eine Verzichtserklärung der School of Racing; sie kommt nach der Anmeldung. Bitte prüfen Sie außerdem, ob Ihre Kfz-Versicherung Fahrten auf der Rennstrecke abdeckt – das ist meist nicht der Fall." },
+  { q: "Was brauche ich für die Fahrt mit dem eigenen Wagen?", a: "Für die Fahrt mit dem eigenen Wagen füllen Sie vorab eine Verzichtserklärung der School of Racing aus. Sie kommt vor dem Termin per Mail, zusammen mit allen Hinweisen zu Fahrzeug und Ausrüstung." },
+  { q: "Bin ich versichert?", a: "Wer mit dem eigenen Wagen fährt, unterzeichnet vorab eine Verzichtserklärung der School of Racing; sie kommt vor dem Termin per Mail. Bitte prüfen Sie außerdem, ob Ihre Kfz-Versicherung Fahrten auf der Rennstrecke abdeckt – das ist meist nicht der Fall." },
   { q: "Was passiert bei Regen oder Schnee?", a: "Darüber informieren wir Sie rechtzeitig vor dem Termin." },
   { q: "Was ziehe ich an?", a: "Business Casual, gern sportlich – die Krawatte darf zu Hause bleiben. Für den Nachmittag an der Strecke empfehlen wir warme, wetterfeste Kleidung, es ist Dezember." },
   { q: "Wie komme ich hin, wo parke ich?", a: "Der Hockenheimring liegt Am Motodrom, 68766 Hockenheim. Treffpunkt und Parken geben wir rechtzeitig vor dem Termin bekannt." },
