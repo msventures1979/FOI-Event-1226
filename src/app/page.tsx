@@ -173,7 +173,7 @@ export default async function Home() {
         </div>
         <div className="grid gap-6 md:grid-cols-3">
           <Lot n="1" title="Horst Hamann" sub="Empire State Building, signiert" text="Eine signierte Luftaufnahme des Empire State Building aus dem Bildband „ANY – Absolute New York“. Der Mannheimer Fotograf ist am Abend selbst da und erzählt die Geschichte hinter dem Bild." image="/images/los-hamann.jpg" alt="Luftaufnahme des Empire State Building in Schwarz-Weiß. Foto: Horst Hamann" />
-          <Lot n="2" title="Palazzo Mannheim" sub="Ein Abend für 10 Personen" text="Ein 10er-Tisch in der Manege des Palazzo Mannheim an einem Freitag- oder Samstagabend zwischen Januar und März 2027 – für das Team, die Familie oder die besten Kunden." image="/images/los-palazzo.png" alt="Logo des Palazzo Mannheim" logo />
+          <Lot n="2" title="Palazzo Mannheim" sub="Ein Abend für 10 Personen" text="Ein 10er-Tisch in der Manege des Palazzo Mannheim an einem Freitag- oder Samstagabend zwischen Januar und März 2027 – für das Team, die Familie oder die besten Kunden. Gestiftet von unserem Hauptsponsor KOS Klima." image="/images/los-palazzo.png" alt="Logo des Palazzo Mannheim" logo />
           <Lot n="3" title="Christian Borth" sub="„A Study in Contrast“" text="Ein Konzeptauto in der Steilkurve von Sitges-Terramar bei Barcelona, in Schwarz-Weiß – vom Mannheimer Fotografen, der unter anderem für Ferrari und Mercedes-Benz fotografiert." image="/images/los-christian-borth.jpg" alt="Konzeptauto in der Steilkurve von Sitges-Terramar, Schwarz-Weiß. Foto: Christian Borth" />
         </div>
       </section>
