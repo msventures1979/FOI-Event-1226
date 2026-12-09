@@ -168,7 +168,7 @@ export default async function Home() {
             <h2 id="auktion-h" className="h-section">Drei Lose für den guten Zweck</h2>
           </div>
           <p className="max-w-[480px] text-base leading-relaxed text-muted">
-            Maik Käbisch versteigert drei besondere Lose. Der Erlös geht je zur Hälfte an den Förderverein der Marie-Marcks-Schule in Heidelberg und an die Freezone Straßenkids in Mannheim. Geboten wird vor Ort mit Bieterkarte und Startnummer; wer ein Los ersteigert, erhält eine Spendenquittung.
+            Maik Käbisch versteigert drei besondere Lose. Der Erlös geht je zur Hälfte an den Förderverein der Marie-Marcks-Schule in Heidelberg und an die Freezone Straßenkids in Mannheim. Geboten wird vor Ort mit Bieterkarte und Startnummer. Für die beiden Fotografien gibt es eine Spendenquittung, für den Palazzo-Abend nicht.
           </p>
         </div>
         <div className="grid gap-6 md:grid-cols-3">
