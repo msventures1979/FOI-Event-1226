@@ -401,6 +401,12 @@ export function renderMail(type: MailType, ctx: MailContext): RenderedMail {
         { p: ctx.participationType === "dinner"
             ? "Dresscode: Business Casual, gern sportlich – Krawatte darf zu Hause bleiben."
             : `Dresscode: Business Casual, gern sportlich – Krawatte darf zu Hause bleiben. Für den Nachmittag an der Strecke ${du ? "pack" : "packen Sie"} bitte warme, wetterfeste Kleidung ein.` },
+        ...(ctx.participationType !== "dinner"
+          ? [
+              { p: `Geparkt wird auf dem Parkplatz Fahrerlager, der Check-in ist im Erdgeschoss des Baden-Württemberg-Centers. Wegbeschreibung und Durchfahrtsschein ${du ? "findest du" : "finden Sie"} hier – bitte ausdrucken und den Schein hinter die Windschutzscheibe legen.` } as Block,
+              { buttons: [{ label: "Anreise & Durchfahrtsschein (PDF)", href: `${ctx.siteUrl}/downloads/FOI-Racing_Anreise_14-12-2026.pdf` }] } as Block,
+            ]
+          : []),
         { h: "Ein Abend für den guten Zweck" },
         { p: "Beim Early Dinner versteigert Maik Käbisch drei besondere Lose:" },
         { facts: [

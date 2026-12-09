@@ -13,7 +13,7 @@ const FAQ: { q: string; a: string }[] = [
   { q: "Bin ich versichert?", a: "Wer mit dem eigenen Wagen fährt, unterzeichnet vorab eine Verzichtserklärung der School of Racing; sie kommt vor dem Termin per Mail. Bitte prüfen Sie außerdem, ob Ihre Kfz-Versicherung Fahrten auf der Rennstrecke abdeckt – das ist meist nicht der Fall." },
   { q: "Was passiert bei Regen oder Schnee?", a: "Darüber informieren wir Sie rechtzeitig vor dem Termin." },
   { q: "Was ziehe ich an?", a: "Business Casual, gern sportlich – die Krawatte darf zu Hause bleiben. Für den Nachmittag an der Strecke empfehlen wir warme, wetterfeste Kleidung, es ist Dezember." },
-  { q: "Wie komme ich hin, wo parke ich?", a: "Der Hockenheimring liegt Am Motodrom, 68766 Hockenheim. Treffpunkt und Parken geben wir rechtzeitig vor dem Termin bekannt." },
+  { q: "Wie komme ich hin, wo parke ich?", a: "Navi-Adresse: Am Motodrom 1, 68766 Hockenheim. Geparkt wird auf dem Parkplatz Fahrerlager, der Check-in ist im Erdgeschoss des Baden-Württemberg-Centers. Wegbeschreibung und Durchfahrtsschein zum Ausdrucken finden Sie oben unter „Ort & Anreise“." },
   { q: "Kann ich eine Begleitung mitbringen?", a: "Die Einladung gilt persönlich. Wenn Sie eine Begleitung mitbringen möchten, schreiben Sie uns bitte vorab an info@frontlineofinnovation.de." },
   {
     q: "Was, wenn ich doch nicht kommen kann?",
@@ -189,9 +189,9 @@ export default async function Home() {
             </p>
             <dl className="grid grid-cols-[minmax(110px,auto)_1fr] border-t border-line-strong text-base">
               {[
-                ["Adresse", "Am Motodrom, 68766 Hockenheim"],
-                ["Treffpunkt", ""],
-                ["Parken", ""],
+                ["Adresse", "Am Motodrom 1, 68766 Hockenheim"],
+                ["Check-in", "Erdgeschoss des Baden-Württemberg-Centers"],
+                ["Parken", "Parkplatz Fahrerlager"],
               ].map(([k, v]) => (
                 <div key={k} className="contents">
                   <dt className="border-b border-line-strong py-3.5 pr-4 text-dim">{k}</dt>
@@ -199,11 +199,13 @@ export default async function Home() {
                 </div>
               ))}
             </dl>
+            <a href="/downloads/FOI-Racing_Anreise_14-12-2026.pdf" target="_blank" rel="noopener" className="btn-gold mt-8 inline-flex">Anreise &amp; Durchfahrtsschein (PDF)</a>
+            <p className="mt-3 text-sm text-dim">Bitte ausdrucken und den Durchfahrtsschein hinter die Windschutzscheibe legen.</p>
           </div>
           <figure className="flex flex-col">
             {/* Statische Karte (selbst gehostet, keine Drittanbieter-Einbindung); Klick öffnet die Route */}
             <a
-              href="https://www.google.com/maps/dir/?api=1&destination=Hockenheimring%2C%20Am%20Motodrom%2C%2068766%20Hockenheim"
+              href="https://maps.app.goo.gl/Kh4K4RC7q6ujJvfz7"
               target="_blank"
               rel="noopener noreferrer"
               className="group relative block min-h-[300px] flex-1 overflow-hidden border border-line-strong"
