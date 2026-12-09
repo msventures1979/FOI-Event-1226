@@ -407,6 +407,20 @@ export function renderMail(type: MailType, ctx: MailContext): RenderedMail {
               { buttons: [{ label: "Anreise & Durchfahrtsschein (PDF)", href: `${ctx.siteUrl}/downloads/FOI-Racing_Anreise_14-12-2026.pdf` }] } as Block,
             ]
           : [{ p: `Anfahrt: Hockenheimring, Am Motodrom 1, 68766 Hockenheim. Parken ${du ? "kannst du" : "können Sie"} direkt vor dem Restaurant.` } as Block]),
+        ...(ctx.participationType === "own"
+          ? ([
+              { h: "Zwei E-Mails von der School of Racing" },
+              { p: du
+                  ? "Im Laufe des Tages bekommst du noch zwei E-Mails von unserem Partner School of Racing, der den Fahrbetrieb am Hockenheimring organisiert:"
+                  : "Im Laufe des Tages bekommen Sie noch zwei E-Mails von unserem Partner School of Racing, der den Fahrbetrieb am Hockenheimring organisiert:" },
+              { facts: du
+                  ? "**Dein Ticket für den 14. Dezember 2026**, abgeschickt von info@school-of-racing.de. Bitte zeig es beim Check-in einfach auf deinem Smartphone vor – ausdrucken musst du es nicht.\n\n**Dein Haftungsverzicht zur digitalen Unterschrift**, direkt vom Signaturanbieter Scrive. Du kannst ihn ganz einfach am PC oder Smartphone ausfüllen und unterschreiben."
+                  : "**Ihr Ticket für den 14. Dezember 2026**, abgeschickt von info@school-of-racing.de. Bitte zeigen Sie es beim Check-in einfach auf Ihrem Smartphone vor – ausdrucken müssen Sie es nicht.\n\n**Ihr Haftungsverzicht zur digitalen Unterschrift**, direkt vom Signaturanbieter Scrive. Sie können ihn ganz einfach am PC oder Smartphone ausfüllen und unterschreiben." },
+              { p: du
+                  ? "Bitte unterschreib den Haftungsverzicht vor dem Veranstaltungstag – ohne ihn ist eine Teilnahme nicht möglich. Falls du eine der beiden E-Mails nicht findest, schau bitte auch in deinem Spam-Ordner nach."
+                  : "Bitte unterschreiben Sie den Haftungsverzicht vor dem Veranstaltungstag – ohne ihn ist eine Teilnahme nicht möglich. Falls Sie eine der beiden E-Mails nicht finden, schauen Sie bitte auch in Ihrem Spam-Ordner nach." },
+            ] as Block[])
+          : []),
         { h: "Ein Abend für den guten Zweck" },
         { p: "Beim Early Dinner versteigert Maik Käbisch drei besondere Lose:" },
         { facts: [
