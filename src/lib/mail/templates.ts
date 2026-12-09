@@ -391,8 +391,8 @@ export function renderMail(type: MailType, ctx: MailContext): RenderedMail {
       break;
     case "letzte_infos": {
       const S = du
-        ? { ihr: "Deine", sie: "du", Sie: "Du", ihnen: "dir", Ihnen: "Dir", ihren: "deinen", seien: "sei", sagen: "sag", koennen: "kannst", finden: "findest", erhalten: "Wer eine der beiden Fotografien ersteigert, erhält eine Spendenquittung – für den Palazzo-Abend gibt es keine." }
-        : { ihr: "Ihre", sie: "Sie", Sie: "Sie", ihnen: "Ihnen", Ihnen: "Ihnen", ihren: "Ihren", seien: "seien Sie", sagen: "sagen Sie", koennen: "können Sie", finden: "finden Sie", erhalten: "Wer eine der beiden Fotografien ersteigert, erhält eine Spendenquittung – für den Palazzo-Abend gibt es keine." };
+        ? { ihr: "Deine", sie: "du", Sie: "Du", ihnen: "dir", Ihnen: "Dir", ihren: "deinen", seien: "sei", sagen: "sag", koennen: "kannst", finden: "findest", erhalten: "Wer eine der beiden Fotografien ersteigert, erhält eine Spendenquittung." }
+        : { ihr: "Ihre", sie: "Sie", Sie: "Sie", ihnen: "Ihnen", Ihnen: "Ihnen", ihren: "Ihren", seien: "seien Sie", sagen: "sagen Sie", koennen: "können Sie", finden: "finden Sie", erhalten: "Wer eine der beiden Fotografien ersteigert, erhält eine Spendenquittung." };
       subject = du ? "FOI Racing am Montag: Dein Ablauf und die Charity-Auktion" : "FOI Racing am Montag: Ihr Ablauf und die Charity-Auktion";
       preheader = "Am 14. Dezember am Hockenheimring – Ablauf, drei Auktionslose und alles Wichtige auf einen Blick.";
       blocks = [
