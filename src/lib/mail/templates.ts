@@ -407,7 +407,7 @@ export function renderMail(type: MailType, ctx: MailContext): RenderedMail {
               { buttons: [{ label: "Anreise & Durchfahrtsschein (PDF)", href: `${ctx.siteUrl}/downloads/FOI-Racing_Anreise_14-12-2026.pdf` }] } as Block,
             ]
           : [{ p: `Anfahrt: Hockenheimring, Am Motodrom 1, 68766 Hockenheim. Parken ${du ? "kannst du" : "können Sie"} direkt vor dem Restaurant.` } as Block]),
-        ...(ctx.participationType === "own"
+        ...(ctx.participationType !== "dinner"
           ? ([
               { h: "Zwei E-Mails von der School of Racing" },
               { p: du
