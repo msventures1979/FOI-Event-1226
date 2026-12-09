@@ -18,7 +18,7 @@ export const PARTICIPATION: Record<ParticipationType, { num: string; title: stri
     num: "03",
     title: "Nur zum Dinner",
     short: "Nur Dinner",
-    text: "Sie kommen am frühen Abend in die Loge: zum Dinner, zur Charity-Auktion und zu den Gesprächen.",
+    text: "Sie kommen am frühen Abend ins Restaurant: zum Dinner, zur Charity-Auktion und zu den Gesprächen.",
   },
 };
 

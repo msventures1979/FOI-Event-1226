@@ -2,21 +2,21 @@ type Art = "own" | "taxi" | "dinner" | null | undefined;
 
 /** Ankunftszeit je Teilnahmeart (Absprache mit Paul Muck, 16.11.2026) */
 export function ankunft(art: Art): string {
-  return art === "dinner" ? "17:00 Uhr in der Loge" : art === "taxi" ? "14:15 Uhr" : "13:00 Uhr";
+  return art === "dinner" ? "17:00 Uhr im Restaurant" : art === "taxi" ? "14:15 Uhr" : "13:00 Uhr";
 }
 
 /** Ablauf je Teilnahmeart – gleiche Stationen wie die Timeline auf der Website.
  *  Für Bestätigungsmail, Kalendereintrag, Bestätigungsseite und „Meine Teilnahme“. */
 export function ablauf(art: Art): string[] {
-  const abend = ["17:00 Empfang in der Loge", "18:00 Early Dinner, Charity-Auktion und Networking"];
-  if (art === "dinner") return ["17:00 Ankunft und Empfang in der Loge", "18:00 Early Dinner, Charity-Auktion und Networking"];
+  const abend = ["17:00 Empfang im Restaurant", "18:00 Early Dinner, Charity-Auktion und Networking"];
+  if (art === "dinner") return ["17:00 Ankunft und Empfang im Restaurant", "18:00 Early Dinner, Charity-Auktion und Networking"];
   if (art === "taxi")
-    return ["14:15 Ankunft und Check-in", "14:30 Start der Drift-Fahrten, mit einem Profi am Steuer", "16:30 Ende der Fahrzeit, weiter in die Loge", ...abend];
+    return ["14:15 Ankunft und Check-in", "14:30 Start der Drift-Fahrten, mit einem Profi am Steuer", "16:30 Ende der Fahrzeit, weiter ins Restaurant", ...abend];
   return [
     "13:00 Ankunft und Check-in: Fahrzeug, Unterlagen, Einteilung in die Gruppen",
     "13:45 Drivers Briefing (PFLICHT): ohne Briefing keine Fahrt auf der Strecke, bitte pünktlich sein",
     "14:30 Start auf der Strecke, in Ihrer Gruppe",
-    "16:30 Ende der Fahrzeit, weiter in die Loge",
+    "16:30 Ende der Fahrzeit, weiter ins Restaurant",
     ...abend,
   ];
 }
@@ -88,7 +88,7 @@ export function buildWeihnachtsfeierIcs(url: string): string {
     "DTEND:20261214T200000Z",
     "SUMMARY:FOI Weihnachtsfeier · Hockenheimring (Save the Date)",
     "LOCATION:Hockenheimring\\, Am Motodrom\\, 68766 Hockenheim",
-    `DESCRIPTION:Persönliche Einladung von Frontline of Innovation und School of Racing.\\nAb 13 Uhr · auf der Strecke ab 14:30 Uhr · Early Dinner um 18 Uhr in der Loge.\\nNoch unverbindlich – die verbindliche Einladung folgt.\\n\\nIhre Antwort: ${url}`,
+    `DESCRIPTION:Persönliche Einladung von Frontline of Innovation und School of Racing.\\nAb 13 Uhr · auf der Strecke ab 14:30 Uhr · Early Dinner um 18 Uhr im Restaurant.\\nNoch unverbindlich – die verbindliche Einladung folgt.\\n\\nIhre Antwort: ${url}`,
     `URL:${url}`,
     "END:VEVENT",
     "END:VCALENDAR",
@@ -119,7 +119,7 @@ export function gcalWeihnachtsfeier(link: string) {
     "&text=" + encodeURIComponent("FOI Weihnachtsfeier · Hockenheimring (Save the Date)") +
     "&dates=20261214T120000Z/20261214T200000Z" +
     "&location=" + encodeURIComponent("Hockenheimring, Am Motodrom, 68766 Hockenheim") +
-    "&details=" + encodeURIComponent("Persönliche Einladung von Frontline of Innovation und School of Racing.\nAb 13 Uhr · auf der Strecke ab 14:30 Uhr · Early Dinner um 18 Uhr in der Loge.\nNoch unverbindlich – die verbindliche Einladung folgt.\n\nIhre Antwort: " + link)
+    "&details=" + encodeURIComponent("Persönliche Einladung von Frontline of Innovation und School of Racing.\nAb 13 Uhr · auf der Strecke ab 14:30 Uhr · Early Dinner um 18 Uhr im Restaurant.\nNoch unverbindlich – die verbindliche Einladung folgt.\n\nIhre Antwort: " + link)
   );
 }
 

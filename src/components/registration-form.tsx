@@ -123,7 +123,7 @@ export function RegistrationForm({
                     ? "Für Einsteiger geführt per Funk."
                     : t === "taxi"
                       ? "Beifahrer, am Steuer ein Profi."
-                      : "Dinner, Auktion und Gespräche in der Loge."}
+                      : "Dinner, Auktion und Gespräche im Restaurant."}
                 </span>
               </label>
             );

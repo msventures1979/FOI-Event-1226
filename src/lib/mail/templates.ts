@@ -95,7 +95,7 @@ const FAKTEN_ZEILEN = [
   "· Nur zum Dinner: 17:00 Uhr",
   "",
   "Auf der Strecke: 14:30 bis 16:30 Uhr",
-  "Early Dinner mit Charity-Auktion: ab 18:00 Uhr in der Loge",
+  "Early Dinner mit Charity-Auktion: ab 18:00 Uhr im Restaurant",
 ];
 const FAKTEN = FAKTEN_ZEILEN.join("\n");
 const FAKTEN_DU = FAKTEN_ZEILEN.map((z) => (z.startsWith("Ihre Ankunft") ? "Deine Ankunft, je nachdem, wie du dabei bist:" : z)).join("\n");
@@ -141,13 +141,13 @@ export function renderMail(type: MailType, ctx: MailContext): RenderedMail {
       const link = `${ctx.siteUrl}/dabei/${g.manage_token}`;
       if (g.first_name?.trim()) anrede = `Hallo ${g.first_name.trim()},`;
       subject = "Weihnachtsfeier mit Vollgas – sind Sie dabei?";
-      preheader = "14. Dezember, Hockenheimring: Ihre Runde auf der Strecke, danach Dinner in der Loge.";
+      preheader = "14. Dezember, Hockenheimring: Ihre Runde auf der Strecke, danach Dinner im Restaurant.";
       from = INTEREST_FROM;
       footer = "Frontline of Innovation · gemeinsam mit School of Racing";
       gruss = "Herzliche Grüße\nMatthias Storch und Süleyman Acar\nmit Paul Muck, School of Racing";
       blocks = [
         { hero: { kicker: "Persönliche Einladung · Save the Date · 14. Dezember 2026", line1: "Weihnachtsfeier", line2: "mit Vollgas.", image: `${ctx.siteUrl}/images/mail-hero.jpg`, href: link } },
-        { p: "stellen Sie sich einen kalten Dezembernachmittag vor. Der Motor läuft warm, vor Ihnen liegt der Hockenheimring: Sie fahren mit Ihrem eigenen Auto auf die Strecke. Für alle, die zum ersten Mal Rennstreckenluft schnuppern, bieten wir geführtes Fahren mit Funkgeräten an – mit hilfreichen Tipps direkt ins Auto, damit Sie sich Runde für Runde mit der Strecke vertraut machen. Oder Sie lassen sich von einem Profi als Beifahrer quer durch die Kurven driften. Danach wird es gemütlich: Dinner in der Loge, mit den Menschen, die Frontline of Innovation ausmachen." },
+        { p: "stellen Sie sich einen kalten Dezembernachmittag vor. Der Motor läuft warm, vor Ihnen liegt der Hockenheimring: Sie fahren mit Ihrem eigenen Auto auf die Strecke. Für alle, die zum ersten Mal Rennstreckenluft schnuppern, bieten wir geführtes Fahren mit Funkgeräten an – mit hilfreichen Tipps direkt ins Auto, damit Sie sich Runde für Runde mit der Strecke vertraut machen. Oder Sie lassen sich von einem Profi als Beifahrer quer durch die Kurven driften. Danach wird es gemütlich: Dinner im Restaurant, mit den Menschen, die Frontline of Innovation ausmachen." },
         { p: "So stellen wir uns unsere erste FOI-Weihnachtsfeier vor. Und wir haben richtig Lust darauf." },
         { p: "Wir laden dazu ausschließlich persönlich ein – einen kleinen Kreis aus unserem Netzwerk. Für Sie entstehen keine Kosten: Strecke, Drift-Fahrten und Dinner tragen wir gemeinsam mit unseren Partnern." },
         { p: "Noch ist nicht alles in trockenen Tüchern – und ehrlich gesagt hängt es auch an Ihnen. Sagen Sie uns mit einem Klick, ob Sie dabei sein möchten. Dann wissen wir, für wen wir Gas geben." },
@@ -172,7 +172,7 @@ export function renderMail(type: MailType, ctx: MailContext): RenderedMail {
       gruss = "Herzliche Grüße\nMatthias Storch und Süleyman Acar";
       unsubscribe = `${ctx.siteUrl}/api/abmelden?t=${encodeURIComponent(g.manage_token)}`;
       blocks = [
-        { p: "vor ein paar Tagen haben wir Sie zu unserer ersten FOI-Weihnachtsfeier eingeladen: am Montag, 14. Dezember, am Hockenheimring. Sie fahren mit Ihrem eigenen Auto auf der Strecke oder sitzen bei einem Profi im Drift-Wagen, danach essen wir gemeinsam in der Loge." },
+        { p: "vor ein paar Tagen haben wir Sie zu unserer ersten FOI-Weihnachtsfeier eingeladen: am Montag, 14. Dezember, am Hockenheimring. Sie fahren mit Ihrem eigenen Auto auf der Strecke oder sitzen bei einem Profi im Drift-Wagen, danach essen wir gemeinsam im Restaurant." },
         {
           p:
             taken !== null && taken > 0
@@ -252,10 +252,10 @@ export function renderMail(type: MailType, ctx: MailContext): RenderedMail {
       blocks = reserviert && du
         ? [
             ctx.nachfass === "erneut"
-              ? { p: "unsere Einladung zur Weihnachtsfeier der anderen Art ist vielleicht im Trubel untergegangen – die Anmeldefrist ist inzwischen abgelaufen. Ein paar Plätze haben wir aber noch, und wir würden uns sehr freuen, wenn du am 14. Dezember dabei bist: FOI Racing auf dem Hockenheimring, mit Runden auf der Strecke, Drift-Fahrten mit Profis am Steuer und einem Early Dinner in der Loge." }
+              ? { p: "unsere Einladung zur Weihnachtsfeier der anderen Art ist vielleicht im Trubel untergegangen – die Anmeldefrist ist inzwischen abgelaufen. Ein paar Plätze haben wir aber noch, und wir würden uns sehr freuen, wenn du am 14. Dezember dabei bist: FOI Racing auf dem Hockenheimring, mit Runden auf der Strecke, Drift-Fahrten mit Profis am Steuer und einem Early Dinner im Restaurant." }
               : ctx.nachfass
-              ? { p: "auf unser Save the Date hattest du uns geantwortet, dass du grundsätzlich Interesse hast. Ein paar Plätze haben wir noch – und wir würden uns sehr freuen, wenn du am 14. Dezember dabei bist: FOI Racing auf dem Hockenheimring, mit Runden auf der Strecke, Drift-Fahrten mit Profis am Steuer und einem Early Dinner in der Loge." }
-              : { p: "wir möchten dich ganz persönlich zu unserer Weihnachtsfeier der anderen Art einladen: FOI Racing auf dem Hockenheimring – mit Runden auf der Strecke, Drift-Fahrten mit Profis am Steuer und einem Early Dinner in der Loge." },
+              ? { p: "auf unser Save the Date hattest du uns geantwortet, dass du grundsätzlich Interesse hast. Ein paar Plätze haben wir noch – und wir würden uns sehr freuen, wenn du am 14. Dezember dabei bist: FOI Racing auf dem Hockenheimring, mit Runden auf der Strecke, Drift-Fahrten mit Profis am Steuer und einem Early Dinner im Restaurant." }
+              : { p: "wir möchten dich ganz persönlich zu unserer Weihnachtsfeier der anderen Art einladen: FOI Racing auf dem Hockenheimring – mit Runden auf der Strecke, Drift-Fahrten mit Profis am Steuer und einem Early Dinner im Restaurant." },
             { facts: FAKTEN_DU },
             { p: `Dein Platz ist für dich reserviert – bis ${fmtDate(ctx.offerExpiresAt!)}. Bitte melde dich bis dahin über deinen persönlichen Link verbindlich an, das dauert nur zwei Minuten. Danach geben wir den Platz an den nächsten Gast auf der Warteliste weiter.` },
             { p: "Bei der Anmeldung wählst du, wie du dabei sein möchtest: mit dem eigenen Wagen auf der Strecke, als Beifahrer im Drift-Wagen mit einem Profi am Steuer oder nur zum Early Dinner am Abend." },
@@ -268,11 +268,11 @@ export function renderMail(type: MailType, ctx: MailContext): RenderedMail {
         : reserviert
         ? [
             ctx.nachfass === "erneut"
-              ? { p: "unsere Einladung zur Weihnachtsfeier der anderen Art ist vielleicht im Trubel untergegangen – die Anmeldefrist ist inzwischen abgelaufen. Ein paar Plätze haben wir aber noch, und wir würden uns sehr freuen, wenn Sie am 14. Dezember dabei sind: FOI Racing auf dem Hockenheimring, mit Runden auf der Strecke, Drift-Fahrten mit Profis am Steuer und einem Early Dinner in der Loge." }
+              ? { p: "unsere Einladung zur Weihnachtsfeier der anderen Art ist vielleicht im Trubel untergegangen – die Anmeldefrist ist inzwischen abgelaufen. Ein paar Plätze haben wir aber noch, und wir würden uns sehr freuen, wenn Sie am 14. Dezember dabei sind: FOI Racing auf dem Hockenheimring, mit Runden auf der Strecke, Drift-Fahrten mit Profis am Steuer und einem Early Dinner im Restaurant." }
               : ctx.nachfass
-              ? { p: "auf unser Save the Date hatten Sie uns geantwortet, dass Sie grundsätzlich Interesse haben. Ein paar Plätze haben wir noch – und wir würden uns sehr freuen, wenn Sie am 14. Dezember dabei sind: FOI Racing auf dem Hockenheimring, mit Runden auf der Strecke, Drift-Fahrten mit Profis am Steuer und einem Early Dinner in der Loge." }
+              ? { p: "auf unser Save the Date hatten Sie uns geantwortet, dass Sie grundsätzlich Interesse haben. Ein paar Plätze haben wir noch – und wir würden uns sehr freuen, wenn Sie am 14. Dezember dabei sind: FOI Racing auf dem Hockenheimring, mit Runden auf der Strecke, Drift-Fahrten mit Profis am Steuer und einem Early Dinner im Restaurant." }
               : ctx.vorgemerkt === false
-              ? { p: "wir möchten Sie ganz persönlich zu unserer Weihnachtsfeier der anderen Art einladen: FOI Racing auf dem Hockenheimring – mit Runden auf der Strecke, Drift-Fahrten mit Profis am Steuer und einem Early Dinner in der Loge." }
+              ? { p: "wir möchten Sie ganz persönlich zu unserer Weihnachtsfeier der anderen Art einladen: FOI Racing auf dem Hockenheimring – mit Runden auf der Strecke, Drift-Fahrten mit Profis am Steuer und einem Early Dinner im Restaurant." }
               : { p: "vielen Dank, dass Sie sich für unsere Weihnachtsfeier der anderen Art vorgemerkt haben. Jetzt wird es offiziell: Wir laden Sie herzlich ein zu FOI Racing auf dem Hockenheimring." },
             { facts: FAKTEN },
             { p: `Ihr Platz ist für Sie reserviert – bis ${fmtDate(ctx.offerExpiresAt!)}. Bitte melden Sie sich bis dahin über Ihren persönlichen Link verbindlich an, das dauert nur zwei Minuten. Danach geben wir den Platz an den nächsten Gast auf der Warteliste weiter.` },
@@ -305,8 +305,8 @@ export function renderMail(type: MailType, ctx: MailContext): RenderedMail {
                 "13:00 Uhr · Ankunft der Selbstfahrer, um 13:45 Uhr folgt das Drivers Briefing",
                 "14:15 Uhr · Ankunft der Drift-Beifahrer",
                 "14:30 Uhr · Ab auf die Strecke: Runden im eigenen Wagen – oder auf dem Beifahrersitz, während ein Profi Sie quer durch die Kurven driftet",
-                "16:30 Uhr · Letzte Runden, dann geht es in die Loge",
-                "17:00 Uhr · Empfang in der Loge, jetzt kommen auch die Dinner-Gäste dazu",
+                "16:30 Uhr · Letzte Runden, dann geht es ins Restaurant",
+                "17:00 Uhr · Empfang im Restaurant, jetzt kommen auch die Dinner-Gäste dazu",
                 "18:00 Uhr · Early Dinner mit Charity-Auktion und guten Gesprächen",
               ].join("\n") },
             { p: "Die Anmeldung dauert nur zwei Minuten: Teilnahmeart wählen, ein paar Angaben, fertig." },
@@ -431,7 +431,7 @@ export function renderMail(type: MailType, ctx: MailContext): RenderedMail {
     case "danke":
       subject = "Danke für einen besonderen Tag – FOI Racing";
       blocks = [
-        { p: "vielen Dank, dass Sie dabei waren. Wir hoffen, der Tag auf der Strecke und der Abend in der Loge bleiben Ihnen in Erinnerung." },
+        { p: "vielen Dank, dass Sie dabei waren. Wir hoffen, der Tag auf der Strecke und der Abend im Restaurant bleiben Ihnen in Erinnerung." },
         { p: "Die Fotos des Tages finden Sie hier: [Link zur Galerie]" },
       ];
       break;

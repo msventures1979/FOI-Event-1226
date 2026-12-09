@@ -40,7 +40,7 @@ export default async function Home() {
               <span className="text-gold">der anderen Art.</span>
             </h1>
             <p className="mt-8 max-w-[560px] text-[19px] leading-relaxed text-[#ddd]">
-              Ein Nachmittag auf der Strecke, ein Abend in der Loge. Für die Gäste der Frontline of Innovation – auf persönliche Einladung.
+              Ein Nachmittag auf der Strecke, ein Abend im Restaurant. Für die Gäste der Frontline of Innovation – auf persönliche Einladung.
             </p>
             <p className="mt-10 max-w-[560px] border-l-2 border-gold bg-black/60 px-5 py-4 text-[16px] leading-relaxed text-[#ddd]">
               Die Teilnahme ist nur auf persönliche Einladung möglich. Eingeladene Gäste finden hier alle Informationen zum Tag – angemeldet wird über den Link in der Einladung.
@@ -124,9 +124,9 @@ export default async function Home() {
               { who: "Selbstfahrer", time: "13:45", title: "Drivers Briefing", badge: "Pflicht", text: "Für alle, die selbst fahren, verpflichtend. Ohne Briefing keine Fahrt auf der Strecke – bitte pünktlich sein." },
               { who: "Drift-Beifahrer", time: "14:15", title: "Ankunft & Check-in", text: "Für alle, die als Beifahrer mit einem Profi fahren." },
               { who: "Strecke", time: "14:30", title: "Start auf der Strecke", text: "Fahrten in den Gruppen Rookie, Performance und Race – und Drift-Fahrten mit einem Profi am Steuer." },
-              { who: "Strecke", time: "16:30", title: "Ende der Fahrzeit", text: "Letzte Runden, dann geht es weiter in die Loge." },
-              { who: "Loge", time: "17:00", title: "Empfang in der Loge", text: "Ankunft der Dinner-Gäste. Ankommen, aufwärmen, erste Gespräche." },
-              { who: "Loge", time: "18:00", title: "Early Dinner", text: "Dinner, Charity-Auktion und Networking – mit den Menschen, die Frontline of Innovation ausmachen.", gold: true },
+              { who: "Strecke", time: "16:30", title: "Ende der Fahrzeit", text: "Letzte Runden, dann geht es weiter ins Restaurant." },
+              { who: "Restaurant", time: "17:00", title: "Empfang im Restaurant", text: "Ankunft der Dinner-Gäste. Ankommen, aufwärmen, erste Gespräche." },
+              { who: "Restaurant", time: "18:00", title: "Early Dinner", text: "Dinner, Charity-Auktion und Networking – mit den Menschen, die Frontline of Innovation ausmachen.", gold: true },
             ]}
           />
         </div>
@@ -153,9 +153,9 @@ export default async function Home() {
             <Image src="/images/dinner.jpg" alt="Gäste an gedeckten Tischen beim FOI-Dinner im Mai 2026" fill sizes="(min-width:768px) 50vw, 100vw" className="photo object-cover object-[60%_50%]" />
           </div>
           <div className="flex flex-col justify-center gap-6 bg-card px-6 py-14 md:px-14">
-            <p className="eyebrow">Ab 17:00 · Loge · Early Dinner um 18:00</p>
+            <p className="eyebrow">Ab 17:00 · Restaurant · Early Dinner um 18:00</p>
             <h2 id="dinner-h" className="h-section">Nach der Zielflagge beginnt der Abend</h2>
-            <p className="text-lg leading-relaxed text-[#d1d1d1]">Ein frühes Dinner in der Loge, Zeit für Gespräche mit den Menschen, die Frontline of Innovation ausmachen – und eine Charity-Auktion für den guten Zweck.</p>
+            <p className="text-lg leading-relaxed text-[#d1d1d1]">Ein frühes Dinner im Restaurant, Zeit für Gespräche mit den Menschen, die Frontline of Innovation ausmachen – und eine Charity-Auktion für den guten Zweck.</p>
           </div>
         </div>
       </section>
@@ -185,7 +185,7 @@ export default async function Home() {
             <p className="eyebrow mb-3">Ort &amp; Anreise</p>
             <h2 id="ort-h" className="h-section mb-5">Hockenheimring</h2>
             <p className="mb-8 text-[17px] leading-relaxed text-[#d1d1d1]">
-              Über Jahrzehnte Austragungsort der Formel 1, südlich von Mannheim gelegen. Die genaue Streckenvariante geben wir rechtzeitig bekannt; das Dinner findet in der Loge statt.
+              Über Jahrzehnte Austragungsort der Formel 1, südlich von Mannheim gelegen. Die genaue Streckenvariante geben wir rechtzeitig bekannt; das Dinner findet im Restaurant statt.
             </p>
             <dl className="grid grid-cols-[minmax(110px,auto)_1fr] border-t border-line-strong text-base">
               {[
