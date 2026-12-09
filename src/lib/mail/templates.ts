@@ -403,7 +403,7 @@ export function renderMail(type: MailType, ctx: MailContext): RenderedMail {
             : `Dresscode: Business Casual, gern sportlich – Krawatte darf zu Hause bleiben. Für den Nachmittag an der Strecke ${du ? "pack" : "packen Sie"} bitte warme, wetterfeste Kleidung ein.` },
         ...(ctx.participationType !== "dinner"
           ? [
-              { p: `Geparkt wird auf dem Parkplatz Fahrerlager, der Check-in ist im Erdgeschoss des Baden-Württemberg-Centers. Wegbeschreibung und Durchfahrtsschein ${du ? "findest du" : "finden Sie"} hier – bitte ausdrucken und den Schein hinter die Windschutzscheibe legen.` } as Block,
+              { p: `Geparkt wird auf dem Parkplatz Fahrerlager, der Check-in ist im Erdgeschoss des Baden-Württemberg-Centers. Wegbeschreibung und Durchfahrtsschein ${du ? "findest du" : "finden Sie"} hier. Den Schein einfach ausdrucken und hinter die Windschutzscheibe legen – oder digital auf dem Handy vorzeigen.` } as Block,
               { buttons: [{ label: "Anreise & Durchfahrtsschein (PDF)", href: `${ctx.siteUrl}/downloads/FOI-Racing_Anreise_14-12-2026.pdf` }] } as Block,
             ]
           : [{ p: `Anfahrt: Hockenheimring, Am Motodrom 1, 68766 Hockenheim. Parken ${du ? "kannst du" : "können Sie"} direkt vor dem Restaurant.` } as Block]),
