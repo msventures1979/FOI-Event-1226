@@ -13,7 +13,7 @@ const FAQ: { q: string; a: string }[] = [
   { q: "Bin ich versichert?", a: "Wer mit dem eigenen Wagen fährt, unterzeichnet vorab eine Verzichtserklärung der School of Racing; sie kommt vor dem Termin per Mail. Bitte prüfen Sie außerdem, ob Ihre Kfz-Versicherung Fahrten auf der Rennstrecke abdeckt – das ist meist nicht der Fall." },
   { q: "Was passiert bei Regen oder Schnee?", a: "Darüber informieren wir Sie rechtzeitig vor dem Termin." },
   { q: "Was ziehe ich an?", a: "Business Casual, gern sportlich – die Krawatte darf zu Hause bleiben. Für den Nachmittag an der Strecke empfehlen wir warme, wetterfeste Kleidung, es ist Dezember." },
-  { q: "Wie komme ich hin, wo parke ich?", a: "Navi-Adresse: Am Motodrom 1, 68766 Hockenheim. Geparkt wird auf dem Parkplatz Fahrerlager, der Check-in ist im Erdgeschoss des Baden-Württemberg-Centers. Wegbeschreibung und Durchfahrtsschein zum Ausdrucken finden Sie oben unter „Ort & Anreise“." },
+  { q: "Wie komme ich hin, wo parke ich?", a: "Navi-Adresse: Am Motodrom 1, 68766 Hockenheim. Wer auf die Strecke geht, parkt auf dem Parkplatz Fahrerlager; der Check-in ist im Erdgeschoss des Baden-Württemberg-Centers. Dinner-Gäste parken direkt vor dem Restaurant. Wegbeschreibung und Durchfahrtsschein zum Ausdrucken finden Sie oben unter „Ort & Anreise“." },
   { q: "Kann ich eine Begleitung mitbringen?", a: "Die Einladung gilt persönlich. Wenn Sie eine Begleitung mitbringen möchten, schreiben Sie uns bitte vorab an info@frontlineofinnovation.de." },
   {
     q: "Was, wenn ich doch nicht kommen kann?",
@@ -190,8 +190,8 @@ export default async function Home() {
             <dl className="grid grid-cols-[minmax(110px,auto)_1fr] border-t border-line-strong text-base">
               {[
                 ["Adresse", "Am Motodrom 1, 68766 Hockenheim"],
-                ["Check-in", "Erdgeschoss des Baden-Württemberg-Centers"],
-                ["Parken", "Parkplatz Fahrerlager"],
+                ["Check-in", "Strecke: Erdgeschoss des Baden-Württemberg-Centers"],
+                ["Parken", "Strecke: Parkplatz Fahrerlager · Nur Dinner: direkt vor dem Restaurant"],
               ].map(([k, v]) => (
                 <div key={k} className="contents">
                   <dt className="border-b border-line-strong py-3.5 pr-4 text-dim">{k}</dt>

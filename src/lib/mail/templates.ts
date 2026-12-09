@@ -406,7 +406,7 @@ export function renderMail(type: MailType, ctx: MailContext): RenderedMail {
               { p: `Geparkt wird auf dem Parkplatz Fahrerlager, der Check-in ist im Erdgeschoss des Baden-Württemberg-Centers. Wegbeschreibung und Durchfahrtsschein ${du ? "findest du" : "finden Sie"} hier – bitte ausdrucken und den Schein hinter die Windschutzscheibe legen.` } as Block,
               { buttons: [{ label: "Anreise & Durchfahrtsschein (PDF)", href: `${ctx.siteUrl}/downloads/FOI-Racing_Anreise_14-12-2026.pdf` }] } as Block,
             ]
-          : []),
+          : [{ p: `Anfahrt: Hockenheimring, Am Motodrom 1, 68766 Hockenheim. Parken ${du ? "kannst du" : "können Sie"} direkt vor dem Restaurant.` } as Block]),
         { h: "Ein Abend für den guten Zweck" },
         { p: "Beim Early Dinner versteigert Maik Käbisch drei besondere Lose:" },
         { facts: [
