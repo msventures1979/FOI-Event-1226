@@ -12,6 +12,7 @@ export type Row = {
   title: string;
   company: string;
   email: string;
+  linkedin: string;
   du: boolean;
   note: string;
   status: string;
@@ -159,7 +160,21 @@ export function Liste({ rows, eventName, capacity, free, admin }: { rows: Row[];
                   className={`grid min-h-[56px] w-full grid-cols-[2.3fr_1.2fr_1.5fr_1fr_0.5fr_0.5fr] items-center gap-3 border-b border-[#1a1a1a] px-4 py-2.5 text-left hover:bg-[#151515] ${selId === r.id ? "bg-[#151515]" : ""}`}
                 >
                   <span className="flex flex-col">
-                    <span className="font-medium">{name(r)}</span>
+                    <span className="font-medium">
+                      {name(r)}
+                      {r.linkedin && (
+                        <span
+                          role="link"
+                          tabIndex={0}
+                          title="LinkedIn-Profil öffnen"
+                          onClick={(e) => { e.stopPropagation(); window.open(r.linkedin, "_blank", "noopener"); }}
+                          onKeyDown={(e) => { if (e.key === "Enter") { e.stopPropagation(); e.preventDefault(); window.open(r.linkedin, "_blank", "noopener"); } }}
+                          className="ml-2 inline-block cursor-pointer rounded-sm bg-[#0a66c2] px-1 align-middle text-[10px] font-bold leading-4 text-white"
+                        >
+                          in
+                        </span>
+                      )}
+                    </span>
                     <span className="text-[13px] text-dim">{r.company || "—"}</span>
                   </span>
                   <span className="text-[14px]">{r.reg?.participation_type ? TEIL[r.reg.participation_type] : "—"}</span>
@@ -252,7 +267,7 @@ function TeilSelect({ value, set, id }: { value: string; set: (v: string) => voi
 function Karte({ r, onClose, onDone }: { r: Row; onClose: () => void; onDone: (r: Result) => void }) {
   const g = GRUPPE[r.status] ?? "keine";
   const [f, setF] = useState({
-    first_name: r.first_name, last_name: r.last_name, company: r.company, email: r.email, du: r.du, note: r.note,
+    first_name: r.first_name, last_name: r.last_name, company: r.company, email: r.email, linkedin: r.linkedin, du: r.du, note: r.note,
     mobile: r.reg?.mobile ?? "", diet: r.reg?.diet ?? "", participation_type: r.reg?.participation_type ?? "",
   });
   const [ask, setAsk] = useState<null | "zusagen" | "absagen" | "erneut">(null);
@@ -318,6 +333,11 @@ function Karte({ r, onClose, onDone }: { r: Row; onClose: () => void; onDone: (r
         </div>
         <div><label className="lbl" htmlFor="fi">Firma</label><input id="fi" className="field" value={f.company} onChange={set("company")} /></div>
         <div><label className="lbl" htmlFor="em">E-Mail</label><input id="em" type="email" className="field" value={f.email} onChange={set("email")} /></div>
+        <div>
+          <label className="lbl" htmlFor="li">LinkedIn</label>
+          <input id="li" type="url" className="field" placeholder="https://www.linkedin.com/in/…" value={f.linkedin} onChange={set("linkedin")} />
+          {r.linkedin && <a href={r.linkedin} target="_blank" rel="noopener noreferrer" className="mt-1 inline-block text-xs">Profil öffnen ↗</a>}
+        </div>
         {r.reg && (
           <div className="grid grid-cols-2 gap-3">
             <div><label className="lbl" htmlFor="mo">Mobil</label><input id="mo" className="field" value={f.mobile} onChange={set("mobile")} /></div>

@@ -20,6 +20,14 @@ const ZUGESAGT = ["angemeldet", "bestaetigt", "eingecheckt"];
 const t = (v: unknown, max = 200) => String(v ?? "").trim().slice(0, max);
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+/** LinkedIn-Profil-Link vereinheitlichen; "" = leer, null = kein gültiger Profil-Link */
+function linkedin(v: unknown): string | null {
+  const s = t(v, 300);
+  if (!s) return "";
+  const m = s.match(/^(?:https?:\/\/)?(?:[a-z]{2,3}\.)?linkedin\.com\/in\/([^/?#\s]+)/i);
+  return m ? `https://www.linkedin.com/in/${m[1]}` : null;
+}
+
 function done(msg: string): Result {
   revalidatePath("/admin/liste");
   revalidatePath("/admin/gaeste");
@@ -39,6 +47,7 @@ export type GuestPatch = {
   last_name: string;
   company: string;
   email: string;
+  linkedin: string;
   du: boolean;
   note: string;
   mobile?: string;
@@ -54,6 +63,8 @@ export async function saveGuest(p: GuestPatch): Promise<Result> {
   const email = t(p.email).toLowerCase();
   const last = t(p.last_name, 80);
   if (!EMAIL.test(email) || !last) return { ok: false, msg: "Bitte Nachname und eine gültige E-Mail-Adresse angeben." };
+  const li = linkedin(p.linkedin);
+  if (li === null) return { ok: false, msg: "Bitte einen LinkedIn-Profil-Link angeben (linkedin.com/in/…) oder das Feld leer lassen." };
   const emailChanged = email !== String(cur.g.email).toLowerCase();
 
   const { error } = await db()
@@ -63,6 +74,7 @@ export async function saveGuest(p: GuestPatch): Promise<Result> {
       last_name: last,
       company: t(p.company),
       email,
+      linkedin: li,
       du: Boolean(p.du),
       note: t(p.note, 2000),
       bounced: emailChanged ? false : cur.g.bounced,

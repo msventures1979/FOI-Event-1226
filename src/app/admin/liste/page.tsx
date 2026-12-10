@@ -16,7 +16,7 @@ export default async function Page() {
   const [{ data }, slots] = await Promise.all([
     db()
       .from("event_guests")
-      .select("id,first_name,last_name,title,company,email,du,note,status,offer_expires_at,waitlist_position,bounced,event_registrations(participation_type,requested_type,mobile,diet,start_number,created_at),event_interest(answer)")
+      .select("id,first_name,last_name,title,company,email,linkedin,du,note,status,offer_expires_at,waitlist_position,bounced,event_registrations(participation_type,requested_type,mobile,diet,start_number,created_at),event_interest(answer)")
       .eq("event_id", ev.id)
       .order("last_name")
       .limit(3000),
@@ -33,6 +33,7 @@ export default async function Page() {
       title: String(g.title ?? ""),
       company: String(g.company ?? ""),
       email: String(g.email ?? ""),
+      linkedin: String(g.linkedin ?? ""),
       du: Boolean(g.du),
       note: String(g.note ?? ""),
       status: String(g.status),
