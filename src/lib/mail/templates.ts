@@ -14,7 +14,8 @@ export type MailType =
   | "absage"
   | "letzte_infos"
   | "vorabend"
-  | "danke";
+  | "danke"
+  | "nachfrage";
 
 export const MAIL_LABEL: Record<MailType, string> = {
   interesse: "0 · Save the Date mit Interessensabfrage (Nov.)",
@@ -28,6 +29,7 @@ export const MAIL_LABEL: Record<MailType, string> = {
   platz_frei: "6 · Platz frei geworden",
   absage: "7 · Absagebestätigung",
   letzte_infos: "8 · Ablauf & Charity-Auktion",
+  nachfrage: "9 · Nachfrage: „bin dabei“ geklickt, nicht angemeldet",
   vorabend: "9 · Am Montag geht es los",
   danke: "10 · Danke & Fotos",
 };
@@ -440,6 +442,27 @@ export function renderMail(type: MailType, ctx: MailContext): RenderedMail {
       ];
       break;
     }
+    case "nachfrage":
+      // Gäste, die im Save the Date „bin dabei“ geklickt, sich danach aber nicht verbindlich angemeldet haben (Antwort per Mail an info@)
+      subject = du ? "FOI Racing am 14.12. – bist Du dabei?" : "FOI Racing am 14.12. – sind Sie dabei?";
+      blocks = du
+        ? [
+            { p: "beim Save the Date zu unserer FOI Racing-Weihnachtsfeier am Hockenheimring hattest Du „Ich bin dabei“ angeklickt – danke Dir! Eine verbindliche Anmeldung ist danach allerdings nicht bei uns angekommen, deshalb ist Dein reservierter Platz inzwischen verfallen." },
+            { p: "Da uns dazu ein paar Nachfragen erreicht haben, wollen wir kurz nachhaken: Bist Du am Montag, 14. Dezember, dabei?" },
+            { p: "Falls ja, antworte einfach auf diese Mail – bis spätestens morgen, Freitag, 11. Dezember, 12 Uhr – mit Deiner Mobilnummer und Deiner Teilnahme:" },
+            { facts: "Selbst fahren (eigener Wagen)\nNur Dinner" },
+            { p: "Die Plätze als Drift-Beifahrer sind leider schon komplett ausgebucht. Wir buchen Dich dann direkt ein." },
+            { p: "Wir freuen uns, wenn es klappt!" },
+          ]
+        : [
+            { p: "beim Save the Date zu unserer FOI Racing-Weihnachtsfeier am Hockenheimring hatten Sie „Ich bin dabei“ angeklickt – herzlichen Dank dafür. Eine verbindliche Anmeldung ist danach allerdings nicht bei uns eingegangen, sodass Ihr reservierter Platz inzwischen verfallen ist." },
+            { p: "Da uns dazu einige Nachfragen erreicht haben, möchten wir kurz nachhaken: Sind Sie am Montag, 14. Dezember, dabei?" },
+            { p: "Falls ja, antworten Sie bitte einfach auf diese Mail – bis spätestens morgen, Freitag, 11. Dezember, 12 Uhr – mit Ihrer Mobilnummer und Ihrer Teilnahme:" },
+            { facts: "Selbst fahren (eigener Wagen)\nNur Dinner" },
+            { p: "Die Plätze als Drift-Beifahrer sind leider bereits komplett ausgebucht. Wir buchen Sie dann direkt ein." },
+            { p: "Wir würden uns sehr freuen, Sie am Ring zu begrüßen." },
+          ];
+      break;
     case "vorabend":
       subject = "Am Montag geht es los: FOI Racing";
       blocks = [

@@ -223,6 +223,14 @@ export async function queueMails(_prev: unknown, form: FormData): Promise<{ msg:
     ]);
     const done = new Set((answered ?? []).map((a) => a.guest_id as string));
     ids = (gs ?? []).map((g) => g.id as string).filter((id) => !done.has(id));
+  } else if (group === "dabei_ohne_anmeldung") {
+    // „bin dabei“ in der Interessensabfrage, danach aber keine verbindliche Anmeldung (offen eingeladen oder Angebot verfallen)
+    const [{ data: gs }, { data: dabei }] = await Promise.all([
+      db().from("event_guests").select("id").eq("event_id", ev.id).in("status", ["eingeladen", "verfallen"]),
+      db().from("event_interest").select("guest_id").eq("event_id", ev.id).eq("answer", "dabei"),
+    ]);
+    const yes = new Set((dabei ?? []).map((a) => a.guest_id as string));
+    ids = (gs ?? []).map((g) => g.id as string).filter((id) => yes.has(id));
   } else {
     const { data: guests } = await db().from("event_guests").select("id").eq("event_id", ev.id).in("status", statuses[group] ?? []);
     ids = (guests ?? []).map((g) => g.id as string);

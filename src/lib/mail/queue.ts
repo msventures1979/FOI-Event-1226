@@ -10,7 +10,7 @@ import type { Guest, Registration } from "@/lib/types";
 const COPY_TYPES = new Set<string>(["bestaetigung", "absage", "warteliste", "platz_frei"]);
 
 /** Mails, die nur ein Mal pro Gast verschickt werden (außer manuell erzwungen). */
-const ONCE: MailType[] = ["interesse", "interesse_erinnerung", "save_the_date", "einladung", "erinnerung", "letzte_infos", "vorabend", "danke"];
+const ONCE: MailType[] = ["interesse", "interesse_erinnerung", "save_the_date", "einladung", "erinnerung", "letzte_infos", "vorabend", "danke", "nachfrage"];
 
 /** Puffer, der im Tageslimit für transaktionale Mails (Bestätigung, Warteliste …) frei bleibt. */
 const TRANSACTIONAL_RESERVE = 20;
@@ -103,7 +103,8 @@ export async function processQueue(opts: { guestId?: string; max?: number } = {}
       // Einladung/Erinnerung: offen eingeladen oder Platz reserviert (angeboten, noch ohne Anmeldung)
       (["einladung", "erinnerung"].includes(job.type) && !(st === "eingeladen" || (st === "angeboten" && !reg))) ||
       (["letzte_infos", "vorabend"].includes(job.type) && !["angemeldet", "bestaetigt"].includes(st)) ||
-      (job.type === "platz_frei" && st !== "angeboten");
+      (job.type === "platz_frei" && st !== "angeboten") ||
+      (job.type === "nachfrage" && !["eingeladen", "verfallen"].includes(st));
     // Erinnerung an die Abfrage: verwerfen, wenn der Gast inzwischen geantwortet hat
     if (!stale && job.type === "interesse_erinnerung") {
       const { data: answered } = await supa.from("event_interest").select("guest_id").eq("guest_id", job.guest_id).maybeSingle();

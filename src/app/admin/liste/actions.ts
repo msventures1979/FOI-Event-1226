@@ -192,7 +192,7 @@ export async function neuerGast(n: NewGuest): Promise<Result> {
 
 const MAIL_LABEL: Record<string, string> = {
   interesse: "Save the Date", interesse_erinnerung: "Erinnerung Save the Date", einladung: "Einladung", erinnerung: "Erinnerung",
-  bestaetigung: "Bestätigung", absage: "Absage-Mail", warteliste: "Warteliste-Mail", angebot: "Platz-Angebot", letzte_infos: "Letzte Infos", vorabend: "Mail am Vorabend",
+  bestaetigung: "Bestätigung", absage: "Absage-Mail", warteliste: "Warteliste-Mail", angebot: "Platz-Angebot", letzte_infos: "Letzte Infos", vorabend: "Mail am Vorabend", nachfrage: "Nachfrage „bin dabei“",
 };
 const STATUS_TEXT: Record<string, string> = {
   angemeldet: "Zugesagt", bestaetigt: "Teilnahme bestätigt", eingecheckt: "Eingecheckt", angeboten: "Platz angeboten",

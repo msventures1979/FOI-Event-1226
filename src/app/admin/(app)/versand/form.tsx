@@ -5,6 +5,7 @@ import { queueMails } from "../../actions";
 
 const GROUPS: [string, string][] = [
   ["ohne_antwort", "Interessensabfrage: noch keine Antwort"],
+  ["dabei_ohne_anmeldung", "„bin dabei“ geklickt, aber nicht angemeldet"],
   ["eingeladen", "Noch nicht reagiert (eingeladen)"],
   ["angemeldet", "Angemeldet / bestätigt"],
   ["warteliste", "Warteliste"],
