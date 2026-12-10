@@ -449,7 +449,7 @@ export function renderMail(type: MailType, ctx: MailContext): RenderedMail {
         ? [
             { p: "beim Save the Date zu unserer FOI Racing-Weihnachtsfeier am Hockenheimring hattest Du „Ich bin dabei“ angeklickt – danke Dir! Eine verbindliche Anmeldung ist danach allerdings nicht bei uns angekommen, deshalb ist Dein reservierter Platz inzwischen verfallen." },
             { p: "Da uns dazu ein paar Nachfragen erreicht haben, wollen wir kurz nachhaken: Bist Du am Montag, 14. Dezember, dabei?" },
-            { p: "Falls ja, antworte einfach auf diese Mail – bis spätestens morgen, Freitag, 11. Dezember, 12 Uhr – mit Deiner Mobilnummer und Deiner Teilnahme:" },
+            { p: "Falls ja, antworte einfach auf diese Mail – **bis spätestens morgen, Freitag, 11. Dezember, 12 Uhr** – mit Deiner Mobilnummer und Deiner Teilnahme:" },
             { facts: "Selbst fahren (eigener Wagen)\nNur Dinner" },
             { p: "Die Plätze als Drift-Beifahrer sind leider schon komplett ausgebucht. Wir buchen Dich dann direkt ein." },
             { p: "Wir freuen uns, wenn es klappt!" },
@@ -457,7 +457,7 @@ export function renderMail(type: MailType, ctx: MailContext): RenderedMail {
         : [
             { p: "beim Save the Date zu unserer FOI Racing-Weihnachtsfeier am Hockenheimring hatten Sie „Ich bin dabei“ angeklickt – herzlichen Dank dafür. Eine verbindliche Anmeldung ist danach allerdings nicht bei uns eingegangen, sodass Ihr reservierter Platz inzwischen verfallen ist." },
             { p: "Da uns dazu einige Nachfragen erreicht haben, möchten wir kurz nachhaken: Sind Sie am Montag, 14. Dezember, dabei?" },
-            { p: "Falls ja, antworten Sie bitte einfach auf diese Mail – bis spätestens morgen, Freitag, 11. Dezember, 12 Uhr – mit Ihrer Mobilnummer und Ihrer Teilnahme:" },
+            { p: "Falls ja, antworten Sie bitte einfach auf diese Mail – **bis spätestens morgen, Freitag, 11. Dezember, 12 Uhr** – mit Ihrer Mobilnummer und Ihrer Teilnahme:" },
             { facts: "Selbst fahren (eigener Wagen)\nNur Dinner" },
             { p: "Die Plätze als Drift-Beifahrer sind leider bereits komplett ausgebucht. Wir buchen Sie dann direkt ein." },
             { p: "Wir würden uns sehr freuen, Sie am Ring zu begrüßen." },
@@ -510,7 +510,7 @@ function toText(anrede: string, blocks: Block[], gruss = GRUSS): string {
   const hero = blocks.find((b) => "hero" in b) as { hero: { kicker: string; line1: string; line2: string } } | undefined;
   const parts = hero ? [`${hero.hero.kicker.toUpperCase()}\n${hero.hero.line1} ${hero.hero.line2}`, anrede] : [anrede];
   for (const b of blocks) {
-    if ("p" in b) parts.push(b.p);
+    if ("p" in b) parts.push(b.p.replace(/\*\*/g, ""));
     if ("facts" in b) parts.push(b.facts.replace(/\*\*/g, ""));
     if ("h" in b) parts.push(b.h.toUpperCase());
     if ("partners" in b) parts.push("Möglich gemacht von unseren Partnern:\n" + PARTNERS.map((x) => `${x.name}: ${x.href}`).join("\n"));
@@ -527,7 +527,7 @@ function toText(anrede: string, blocks: Block[], gruss = GRUSS): string {
 function toPlainText(anrede: string, blocks: Block[], gruss: string, unsubscribe?: string): string {
   const parts = [anrede];
   for (const b of blocks) {
-    if ("p" in b) parts.push(b.p);
+    if ("p" in b) parts.push(b.p.replace(/\*\*/g, ""));
     if ("buttons" in b) parts.push(b.buttons.map((x) => x.href).join("\n"));
   }
   parts.push(gruss);
@@ -541,7 +541,7 @@ function toPlainText(anrede: string, blocks: Block[], gruss: string, unsubscribe
 function toPlainHtml(anrede: string, blocks: Block[], preheader: string, gruss: string, unsubscribe?: string): string {
   const body = blocks
     .map((b) => {
-      if ("p" in b) return `<p style="margin:0 0 16px">${esc(b.p)}</p>`;
+      if ("p" in b) return `<p style="margin:0 0 16px">${esc(b.p).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")}</p>`;
       if ("buttons" in b)
         return `<p style="margin:4px 0 20px">${b.buttons
           .map((x) => `<a href="${esc(x.href)}" style="display:inline-block;padding:11px 20px;background:#E6941A;color:#000;font-weight:bold;text-decoration:none;border-radius:2px">${esc(x.label)}</a>`)
@@ -590,7 +590,7 @@ function toHtml(anrede: string, blocks: Block[], siteUrl: string, preheader = ""
   const body = blocks
     .filter((b) => !("hero" in b) && !("ps" in b))
     .map((b) => {
-      if ("p" in b) return `<p style="margin:0 0 16px">${esc(b.p).replace("racing.frontlineofinnovation.de", '<a href="https://racing.frontlineofinnovation.de" style="color:#E6941A;text-decoration:underline">racing.frontlineofinnovation.de</a>')}</p>`;
+      if ("p" in b) return `<p style="margin:0 0 16px">${esc(b.p).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace("racing.frontlineofinnovation.de", '<a href="https://racing.frontlineofinnovation.de" style="color:#E6941A;text-decoration:underline">racing.frontlineofinnovation.de</a>')}</p>`;
       if ("h" in b) return `<p style="margin:28px 0 10px;font-size:12px;letter-spacing:2px;text-transform:uppercase;font-weight:bold;color:#E6941A">${esc(b.h)}</p>`;
       if ("facts" in b)
         return `<p style="margin:0 0 16px;padding:14px 16px;border-left:3px solid #E6941A;background:#f6f6f4;font-size:15px">${esc(b.facts).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/\n/g, "<br>")}</p>`;
