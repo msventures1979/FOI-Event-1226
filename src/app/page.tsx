@@ -13,7 +13,7 @@ const FAQ: { q: string; a: string }[] = [
   { q: "Bin ich versichert?", a: "Alle, die auf die Strecke gehen – am Steuer oder als Drift-Beifahrer –, unterschreiben vorab einen Haftungsverzicht der School of Racing; er kommt vor dem Termin per Mail zur digitalen Unterschrift. Wenn Sie mit dem eigenen Wagen fahren, prüfen Sie bitte außerdem, ob Ihre Kfz-Versicherung Fahrten auf der Rennstrecke abdeckt – das ist meist nicht der Fall." },
   { q: "Was passiert bei Regen oder Schnee?", a: "Darüber informieren wir Sie rechtzeitig vor dem Termin." },
   { q: "Was ziehe ich an?", a: "Business Casual, gern sportlich – die Krawatte darf zu Hause bleiben. Für den Nachmittag an der Strecke empfehlen wir warme, wetterfeste Kleidung, es ist Dezember." },
-  { q: "Wie komme ich hin, wo parke ich?", a: "Navi-Adresse: Am Motodrom 1, 68766 Hockenheim. Wer auf die Strecke geht, parkt auf dem Parkplatz Fahrerlager; der Check-in ist im Erdgeschoss des Baden-Württemberg-Centers. Dinner-Gäste parken direkt vor dem Restaurant. Wegbeschreibung und Durchfahrtsschein finden Sie oben unter „Ort & Anreise“ – zum Ausdrucken oder zum Vorzeigen auf dem Handy." },
+  { q: "Wie komme ich hin, wo parke ich?", a: "Navi-Adresse: Am Motodrom 1, 68766 Hockenheim. Wer auf die Strecke geht, parkt auf dem Parkplatz Fahrerlager; der Check-in ist im Erdgeschoss des Baden-Württemberg-Centers. Dinner-Gäste parken direkt vor dem Restaurant MotorWorld Inn. Wegbeschreibung und Durchfahrtsschein finden Sie oben unter „Ort & Anreise“ – zum Ausdrucken oder zum Vorzeigen auf dem Handy." },
   { q: "Kann ich eine Begleitung mitbringen?", a: "Die Einladung gilt persönlich. Wenn Sie eine Begleitung mitbringen möchten, schreiben Sie uns bitte vorab an info@frontlineofinnovation.de." },
   {
     q: "Was, wenn ich doch nicht kommen kann?",
@@ -120,12 +120,12 @@ export default async function Home() {
           <h2 id="ablauf-h" className="h-section mb-10">Vom Check-in bis zum Dinner</h2>
           <Timeline
             steps={[
-              { who: "Selbstfahrer", time: "13:00", title: "Ankunft & Check-in", text: "Fahrzeug, Unterlagen und Einteilung in die Gruppen." },
+              { who: "Selbstfahrer", time: "13:15", title: "Ankunft & Check-in", text: "Zwischen 13:15 und 13:30 Uhr im Erdgeschoss des Baden-Württemberg-Centers: Fahrzeug, Unterlagen und Einteilung in die Gruppen." },
               { who: "Selbstfahrer", time: "13:45", title: "Drivers Briefing", badge: "Pflicht", text: "Für alle, die selbst fahren, verpflichtend. Ohne Briefing keine Fahrt auf der Strecke – bitte pünktlich sein." },
               { who: "Drift-Beifahrer", time: "14:15", title: "Ankunft & Check-in", text: "Für alle, die als Beifahrer mit einem Profi fahren." },
               { who: "Strecke", time: "14:30", title: "Start auf der Strecke", text: "Fahrten in den Gruppen Rookie, Performance und Race – und Drift-Fahrten mit einem Profi am Steuer." },
               { who: "Strecke", time: "16:30", title: "Ende der Fahrzeit", text: "Letzte Runden, dann geht es weiter ins Restaurant." },
-              { who: "Restaurant", time: "17:00", title: "Empfang im Restaurant", text: "Ankunft der Dinner-Gäste. Ankommen, aufwärmen, erste Gespräche." },
+              { who: "Restaurant", time: "17:00", title: "Empfang im MotorWorld Inn", text: "Im Restaurant MotorWorld Inn am Ring. Ankunft der Dinner-Gäste. Ankommen, aufwärmen, erste Gespräche." },
               { who: "Restaurant", time: "18:00", title: "Early Dinner", text: "Dinner, Charity-Auktion und Networking – mit den Menschen, die Frontline of Innovation ausmachen.", gold: true },
             ]}
           />
@@ -168,7 +168,7 @@ export default async function Home() {
             <h2 id="auktion-h" className="h-section">Drei Lose für den guten Zweck</h2>
           </div>
           <p className="max-w-[480px] text-base leading-relaxed text-muted">
-            Maik Käbisch versteigert drei besondere Lose. Der Erlös geht je zur Hälfte an den Förderverein der Marie-Marcks-Schule in Heidelberg und an die Freezone Straßenkids in Mannheim. Geboten wird vor Ort mit Bieterkarte und Startnummer. Für die beiden Fotografien gibt es eine Spendenquittung.
+            Maik Käbisch versteigert drei besondere Lose. Der Erlös geht je zur Hälfte an die Freezone Straßenkids in Mannheim und an den Förderverein der Marie-Marcks-Schule in Heidelberg. Geboten wird vor Ort mit Bieterkarte und Startnummer. Für die beiden Fotografien gibt es eine Spendenquittung.
           </p>
         </div>
         <div className="grid gap-6 md:grid-cols-3">
@@ -185,13 +185,13 @@ export default async function Home() {
             <p className="eyebrow mb-3">Ort &amp; Anreise</p>
             <h2 id="ort-h" className="h-section mb-5">Hockenheimring</h2>
             <p className="mb-8 text-[17px] leading-relaxed text-[#d1d1d1]">
-              Über Jahrzehnte Austragungsort der Formel 1, südlich von Mannheim gelegen. Die genaue Streckenvariante geben wir rechtzeitig bekannt; das Dinner findet im Restaurant statt.
+              Über Jahrzehnte Austragungsort der Formel 1, südlich von Mannheim gelegen. Das Dinner findet im Restaurant MotorWorld Inn direkt am Ring statt.
             </p>
             <dl className="grid grid-cols-[minmax(110px,auto)_1fr] border-t border-line-strong text-base">
               {[
                 ["Adresse", "Am Motodrom 1, 68766 Hockenheim"],
                 ["Check-in", "Strecke: Erdgeschoss des Baden-Württemberg-Centers"],
-                ["Parken", "Strecke: Parkplatz Fahrerlager · Nur Dinner: direkt vor dem Restaurant"],
+                ["Parken", "Strecke: Parkplatz Fahrerlager · Nur Dinner: direkt vor dem MotorWorld Inn"],
               ].map(([k, v]) => (
                 <div key={k} className="contents">
                   <dt className="border-b border-line-strong py-3.5 pr-4 text-dim">{k}</dt>
