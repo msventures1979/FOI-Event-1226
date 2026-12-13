@@ -9,7 +9,7 @@ export const revalidate = 60;
 
 const FAQ: { q: string; a: string }[] = [
   { q: "Was kostet die Teilnahme?", a: "Nichts. Die Partner des Tages übernehmen die Kosten." },
-  { q: "Was brauche ich für die Fahrt mit dem eigenen Wagen?", a: "Vor dem Termin bekommen Sie zwei Mails der School of Racing: Ihr Ticket (bitte beim Check-in auf dem Smartphone vorzeigen) und den Haftungsverzicht zur digitalen Unterschrift über Scrive. Bitte unterschreiben Sie ihn vor dem Veranstaltungstag – ohne ihn ist keine Fahrt möglich." },
+  { q: "Was brauche ich für die Fahrt mit dem eigenen Wagen?", a: "Vor dem Termin bekommen Sie zwei Mails der School of Racing: Ihr Ticket (bitte beim Check-in auf dem Smartphone vorzeigen) und den Haftungsverzicht zur digitalen Unterschrift über Scrive. Bitte unterschreiben Sie ihn vor dem Veranstaltungstag – ohne ihn ist keine Fahrt möglich. Und bitte den Führerschein nicht vergessen." },
   { q: "Bin ich versichert?", a: "Alle, die auf die Strecke gehen – am Steuer oder als Drift-Beifahrer –, unterschreiben vorab einen Haftungsverzicht der School of Racing; er kommt vor dem Termin per Mail zur digitalen Unterschrift. Wenn Sie mit dem eigenen Wagen fahren, prüfen Sie bitte außerdem, ob Ihre Kfz-Versicherung Fahrten auf der Rennstrecke abdeckt – das ist meist nicht der Fall." },
   { q: "Was passiert bei Regen oder Schnee?", a: "Darüber informieren wir Sie rechtzeitig vor dem Termin." },
   { q: "Was ziehe ich an?", a: "Business Casual, gern sportlich – die Krawatte darf zu Hause bleiben. Für den Nachmittag an der Strecke empfehlen wir warme, wetterfeste Kleidung, es ist Dezember." },
