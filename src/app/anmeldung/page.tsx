@@ -5,7 +5,7 @@ import { Progress } from "@/components/progress";
 import { PartnerStrip } from "@/components/partners";
 import { RegistrationForm } from "@/components/registration-form";
 import { env } from "@/lib/env";
-import { getEvent, getFreeSlots, guestByCode, guestByToken } from "@/lib/event";
+import { closeSlots, getEvent, getFreeSlots, guestByCode, guestByToken } from "@/lib/event";
 import { interestOf } from "@/lib/interest";
 import type { Guest, ParticipationType } from "@/lib/types";
 
@@ -20,7 +20,7 @@ export default async function Anmeldung({ searchParams }: { searchParams: Promis
   // Vorschau ohne Gästedaten – zeigt das Formular so, wie es ein Gast mit reserviertem Platz sieht; nichts wird gespeichert
   if (t === "vorschau") {
     const ev = await getEvent().catch(() => null);
-    const slots = ev ? await getFreeSlots(ev.id) : ({ total: 100, taken: 0, free: 100, own: { max: null, taken: 0, free: 100 }, taxi: { max: null, taken: 0, free: 100 }, dinner: { max: null, taken: 0, free: 100 } } as const);
+    const slots = ev ? closeSlots(await getFreeSlots(ev.id)) : ({ total: 100, taken: 0, free: 100, own: { max: null, taken: 0, free: 100 }, taxi: { max: null, taken: 0, free: 100 }, dinner: { max: null, taken: 0, free: 100 } } as const);
     return (
       <PageShell>
         <main className="mx-auto max-w-[1040px] px-6 pb-24 pt-16">
@@ -66,7 +66,7 @@ export default async function Anmeldung({ searchParams }: { searchParams: Promis
   if (closed) {
     return <CodeEntry info="Die Anmeldung ist geschlossen." />;
   }
-  const [slots, interest] = await Promise.all([getFreeSlots(ev.id), interestOf(guest.id)]);
+  const [slots, interest] = await Promise.all([getFreeSlots(ev.id).then(closeSlots), interestOf(guest.id)]);
   const initialArt: ParticipationType = interest?.mode === "taxi" ? "taxi" : interest?.mode === "dinner" ? "dinner" : "own";
 
   return (

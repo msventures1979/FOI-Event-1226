@@ -140,7 +140,7 @@ export default async function Home() {
           <p className="max-w-[420px] text-base leading-relaxed text-muted">Ihre Teilnahmeart wählen Sie bei der Anmeldung über den persönlichen Link in Ihrer Einladung.</p>
         </div>
         <div className="grid gap-6 md:grid-cols-3">
-          <TypeCard type="own" image="/images/card-own-car.jpg" alt="Sportwagen bei einem Trackday der School of Racing" foot="Ankunft 13:00 · Briefing 13:45 (Pflicht)" free={slots?.own.free} />
+          <TypeCard type="own" image="/images/card-own-car.jpg" alt="Sportwagen bei einem Trackday der School of Racing" foot="Ankunft 13:15–13:30 · Briefing 13:45 (Pflicht)" free={slots?.own.free} />
           <TypeCard type="taxi" image="/images/card-taxi.jpg" alt="Blick aus dem Cockpit auf die Rennstrecke bei einem Training der School of Racing" foot="Ankunft 14:15 · Profi am Steuer" free={slots?.taxi.free} />
           <TypeCard type="dinner" image="/images/dinner.jpg" alt="Gäste an gedeckten Tischen beim FOI-Dinner im Mai 2026" foot="Ankunft 17:00 · Dinner 18:00" free={slots?.dinner.free} />
         </div>

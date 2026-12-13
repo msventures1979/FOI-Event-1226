@@ -15,12 +15,19 @@ export async function getFreeSlots(eventId: string): Promise<FreeSlots> {
   return data as FreeSlots;
 }
 
+/** Anmeldung geschlossen (Wunsch Matthias, 13.12.): nach außen keine freien Plätze mehr zeigen – unabhängig von der Kapazität in der Datenbank. */
+export const ANMELDUNG_GESCHLOSSEN = true;
+export function closeSlots(s: FreeSlots): FreeSlots {
+  if (!ANMELDUNG_GESCHLOSSEN) return s;
+  return { ...s, free: 0, own: { ...s.own, free: 0 }, taxi: { ...s.taxi, free: 0 }, dinner: { ...s.dinner, free: 0 } };
+}
+
 /** Freie Plätze für die öffentliche Seite – ohne Datenbank (z. B. lokal) einfach null. */
 export async function getPublicFreeSlots(): Promise<FreeSlots | null> {
   if (!env.hasDb) return null;
   try {
     const ev = await getEvent();
-    return await getFreeSlots(ev.id);
+    return closeSlots(await getFreeSlots(ev.id));
   } catch {
     return null;
   }
