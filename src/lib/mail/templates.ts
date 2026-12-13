@@ -30,7 +30,7 @@ export const MAIL_LABEL: Record<MailType, string> = {
   absage: "7 · Absagebestätigung",
   letzte_infos: "8 · Ablauf & Charity-Auktion",
   nachfrage: "9 · Nachfrage: „bin dabei“ geklickt, nicht angemeldet",
-  vorabend: "9 · Am Montag geht es los",
+  vorabend: "11 · Erinnerung am Vortag (3 Fassungen je Teilnahme)",
   danke: "10 · Danke & Fotos",
 };
 
@@ -463,14 +463,73 @@ export function renderMail(type: MailType, ctx: MailContext): RenderedMail {
             { p: "Wir würden uns sehr freuen, Sie am Ring zu begrüßen." },
           ];
       break;
-    case "vorabend":
-      subject = "Am Montag geht es los: FOI Racing";
-      blocks = [
-        { p: "am Montag ist es so weit. Wir freuen uns auf Sie." },
-        { facts: `Ankunft ${ankunft(ctx.participationType)} · [Treffpunkt]\nIhre Teilnahme: ${art}\nBei Fragen am Tag: [Telefonnummer vor Ort]` },
-        { buttons: [{ label: "Meine Teilnahme", href: verwalten }] },
+    case "vorabend": {
+      // Erinnerung am Sonntag vor dem Event – drei Fassungen je Teilnahmeart, Text abgestimmt mit Paul Muck (Doc „Erinnerungsmails 14.12.“)
+      const pt = ctx.participationType ?? "dinner";
+      const fahrt = pt !== "dinner";
+      subject = pt === "dinner"
+        ? (du ? "Morgen ist es so weit: Dein Abend am Hockenheimring" : "Morgen ist es so weit: Ihr Abend am Hockenheimring")
+        : (du ? "Morgen geht’s los: Dein Tag am Hockenheimring" : "Morgen geht’s los: Ihr Tag am Hockenheimring");
+      preheader = "Ablauf, Anfahrt und alles Wichtige für Montag, 14. Dezember, am Hockenheimring.";
+      const wofuer = pt === "own"
+        ? (du ? "deinen Tag mit dem eigenen Wagen" : "Ihren Tag mit dem eigenen Wagen")
+        : pt === "taxi"
+          ? (du ? "deinen Nachmittag als Drift-Beifahrer" : "Ihren Nachmittag als Drift-Beifahrer")
+          : (du ? "deinen Abend" : "Ihren Abend");
+      const zeilen = pt === "own"
+        ? [
+            "13:15 bis 13:30 Uhr – Ankunft und Check-in im Baden-Württemberg-Center, Erdgeschoss",
+            "13:45 Uhr – Drivers Briefing, die Teilnahme ist Pflicht",
+            "14:30 bis 16:30 Uhr – auf der Strecke",
+            "17:00 Uhr – Empfang im Restaurant MotorWorld Inn",
+            "18:00 Uhr – Early Dinner mit Charity-Auktion",
+          ]
+        : pt === "taxi"
+          ? [
+              "14:15 Uhr – Ankunft und Check-in im Baden-Württemberg-Center, Erdgeschoss",
+              `14:30 bis 16:30 Uhr – auf der Strecke: Ein Profi nimmt ${du ? "dich" : "Sie"} mit und driftet quer durch die Kurven`,
+              "17:00 Uhr – Empfang im Restaurant MotorWorld Inn",
+              "18:00 Uhr – Early Dinner mit Charity-Auktion",
+            ]
+          : ["17:00 Uhr – Ankunft und Empfang im Restaurant MotorWorld Inn", "18:00 Uhr – Early Dinner mit Charity-Auktion"];
+      const merken = [
+        du
+          ? "Dein Ticket der School of Racing (Mail von info@school-of-racing.de) – beim Check-in einfach auf dem Smartphone vorzeigen"
+          : "Ihr Ticket der School of Racing (Mail von info@school-of-racing.de) – beim Check-in einfach auf dem Smartphone vorzeigen",
+        `den Haftungsverzicht über Scrive – falls noch nicht geschehen, bitte heute noch unterschreiben; ohne ihn ist keine ${pt === "own" ? "Fahrt" : "Mitfahrt"} möglich`,
+        ...(pt === "own" ? [du ? "deinen Führerschein" : "Ihren Führerschein"] : []),
+        "warme, wetterfeste Kleidung für den Nachmittag; Dresscode für den Abend: Business Casual, gern sportlich",
       ];
+      blocks = [
+        { p: du
+            ? `morgen ist es so weit – wir freuen uns sehr, dich am Hockenheimring zu begrüßen. Hier noch einmal alles Wichtige für ${wofuer}.`
+            : `morgen ist es so weit – wir freuen uns sehr, Sie am Hockenheimring zu begrüßen. Hier noch einmal alles Wichtige für ${wofuer}.` },
+        { p: du ? "**Dein Ablauf am Montag, 14. Dezember**" : "**Ihr Ablauf am Montag, 14. Dezember**" },
+        { facts: zeilen.join("\n") },
+        ...(fahrt
+          ? ([
+              { p: "**Anfahrt und Parken:** Navi-Adresse Am Motodrom 1, 68766 Hockenheim. Geparkt wird auf dem Parkplatz Fahrerlager. Den Durchfahrtsschein bitte ausdrucken und hinter die Windschutzscheibe legen oder auf dem Handy vorzeigen." },
+              { buttons: [{ label: "Anreise & Durchfahrtsschein (PDF)", href: `${ctx.siteUrl}/downloads/FOI-Racing_Anreise_14-12-2026.pdf` }] },
+              { p: du ? "**Bitte denk an:**" : "**Bitte denken Sie an:**" },
+              { facts: merken.map((z) => `· ${z}`).join("\n") },
+              { p: du
+                  ? "Falls du eine der Mails der School of Racing nicht findest, schau bitte auch im Spam-Ordner nach."
+                  : "Falls Sie eine der Mails der School of Racing nicht finden, schauen Sie bitte auch im Spam-Ordner nach." },
+            ] as Block[])
+          : ([
+              { p: `**Anfahrt und Parken:** Navi-Adresse Am Motodrom 1, 68766 Hockenheim. Parken ${du ? "kannst du" : "können Sie"} direkt vor dem MotorWorld Inn.` },
+              { p: "**Dresscode:** Business Casual, gern sportlich – die Krawatte darf zu Hause bleiben." },
+            ] as Block[])),
+        { p: `**Am Abend:** Beim Early Dinner versteigert Maik Käbisch drei besondere Lose – eine signierte Fotografie von Horst Hamann, „A Study in Contrast“ von Christian Borth (signiert) und einen 10er-Tisch im Palazzo Mannheim, gestiftet von KOS Klima. Der Erlös geht je zur Hälfte an die Freezone Straßenkids Mannheim und den Förderverein der Marie-Marcks-Schule. Geboten wird mit der Bieterkarte und ${du ? "deiner" : "Ihrer"} Startnummer – sie steht auf ${du ? "deinem" : "Ihrem"} Namensschild.` },
+        { p: du
+            ? "Alle Infos zum Tag findest du auch auf racing.frontlineofinnovation.de. Bei Fragen am Tag erreichst du uns unter 0151 467 26 137 (Matthias Storch) oder 01525 353 72 65 (Süleyman Acar). Sollte doch etwas dazwischenkommen, sag bitte kurz über den Link ab."
+            : "Alle Infos zum Tag finden Sie auch auf racing.frontlineofinnovation.de. Bei Fragen am Tag erreichen Sie uns unter 0151 467 26 137 (Matthias Storch) oder 01525 353 72 65 (Süleyman Acar). Sollte doch etwas dazwischenkommen, sagen Sie bitte kurz über den Link ab." },
+        { buttons: [{ label: "Ich kann leider doch nicht dabei sein", href: `${verwalten}?absagen=1` }] },
+        { p: du ? "Wir freuen uns auf dich!" : "Wir freuen uns auf Sie!" },
+      ];
+      gruss = "Herzliche Grüße\nMatthias Storch, Süleyman Acar und Paul Muck";
       break;
+    }
     case "danke":
       subject = "Danke für einen besonderen Tag – FOI Racing";
       blocks = [

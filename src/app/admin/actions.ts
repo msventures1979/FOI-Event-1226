@@ -199,12 +199,18 @@ export async function queueMails(_prev: unknown, form: FormData): Promise<{ msg:
     // Testmail: immer Vorschau-Links (kein Klick ändert echte Daten). Einladung/Erinnerung so zeigen, wie die Vorgemerkten sie bekommen: mit reserviertem Platz.
     const reservedTest = type === "einladung" || type === "erinnerung";
     const tg: Guest = { ...g, manage_token: "vorschau", code: "FOI-VORSCHAU", ...(reservedTest ? { status: "angeboten" } : {}) } as Guest;
-    const mail = renderMail(type, { guest: tg, offerExpiresAt: reservedTest ? "2026-11-24T22:59:00Z" : undefined, siteUrl: env.siteUrl, participationType: "own", freeSlots: testFree, interest: { answer: "dabei", mode: "own", track_group: "rookie", vehicle: "" } });
-    const r = await new Resend(env.resendKey).emails.send({ from: mail.from ?? env.mailFrom, to: testTo || admin, replyTo: env.mailReplyTo, subject: `[TEST] ${mail.subject}`, html: mail.html, text: mail.text,
-      // wie im Echtversand: Kalendereintrag an die Bestätigung hängen
-      attachments: type === "bestaetigung" ? [{ filename: "FOI-Weihnachtsfeier-14-Dezember.ics", contentType: "text/calendar; charset=utf-8; method=PUBLISH", content: Buffer.from(buildIcs({ url: `${env.siteUrl}/meine-teilnahme/${g.manage_token}` })).toString("base64") }] : undefined,
-    });
-    return { msg: r.error ? `Fehler: ${r.error.message}` : `Testmail an ${testTo || admin} gesendet (Daten von ${g.first_name} ${g.last_name}).` };
+    // Erinnerung am Vortag: alle drei Fassungen (Selbstfahrer, Drift-Beifahrer, Nur Dinner) als Test schicken
+    const arts: ("own" | "taxi" | "dinner")[] = type === "vorabend" ? ["own", "taxi", "dinner"] : ["own"];
+    const errors: string[] = [];
+    for (const art of arts) {
+      const mail = renderMail(type, { guest: tg, offerExpiresAt: reservedTest ? "2026-11-24T22:59:00Z" : undefined, siteUrl: env.siteUrl, participationType: art, freeSlots: testFree, interest: { answer: "dabei", mode: "own", track_group: "rookie", vehicle: "" } });
+      const r = await new Resend(env.resendKey).emails.send({ from: mail.from ?? env.mailFrom, to: testTo || admin, replyTo: env.mailReplyTo, subject: `[TEST${arts.length > 1 ? ` ${art === "own" ? "Selbstfahrer" : art === "taxi" ? "Drift-Beifahrer" : "Nur Dinner"}` : ""}] ${mail.subject}`, html: mail.html, text: mail.text,
+        // wie im Echtversand: Kalendereintrag an die Bestätigung hängen
+        attachments: type === "bestaetigung" ? [{ filename: "FOI-Weihnachtsfeier-14-Dezember.ics", contentType: "text/calendar; charset=utf-8; method=PUBLISH", content: Buffer.from(buildIcs({ url: `${env.siteUrl}/meine-teilnahme/${g.manage_token}` })).toString("base64") }] : undefined,
+      });
+      if (r.error) errors.push(r.error.message);
+    }
+    return { msg: errors.length ? `Fehler: ${errors.join("; ")}` : `${arts.length > 1 ? `${arts.length} Testmails` : "Testmail"} an ${testTo || admin} gesendet (Daten von ${g.first_name} ${g.last_name}).` };
   }
 
   const statuses: Record<string, string[]> = {
@@ -231,6 +237,14 @@ export async function queueMails(_prev: unknown, form: FormData): Promise<{ msg:
     ]);
     const yes = new Set((dabei ?? []).map((a) => a.guest_id as string));
     ids = (gs ?? []).map((g) => g.id as string).filter((id) => yes.has(id));
+  } else if (group === "angemeldet_ohne_fruehe") {
+    // Erinnerung am Vortag: alle Angemeldeten außer Paul Muck und den Gästen von emodrom, e4 Qualification und JU-KNOW (Startnummern 110–116), die direkt mit Paul planen
+    const [{ data: gs }, { data: early }] = await Promise.all([
+      db().from("event_guests").select("id").eq("event_id", ev.id).in("status", ["angemeldet", "bestaetigt"]),
+      db().from("event_registrations").select("guest_id").eq("event_id", ev.id).gte("start_number", 110).lte("start_number", 116),
+    ]);
+    const skip = new Set((early ?? []).map((r) => r.guest_id as string));
+    ids = (gs ?? []).map((g) => g.id as string).filter((id) => !skip.has(id));
   } else {
     const { data: guests } = await db().from("event_guests").select("id").eq("event_id", ev.id).in("status", statuses[group] ?? []);
     ids = (guests ?? []).map((g) => g.id as string);

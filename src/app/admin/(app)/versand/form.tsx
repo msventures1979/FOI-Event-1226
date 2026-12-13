@@ -8,6 +8,7 @@ const GROUPS: [string, string][] = [
   ["dabei_ohne_anmeldung", "„bin dabei“ geklickt, aber nicht angemeldet"],
   ["eingeladen", "Noch nicht reagiert (eingeladen)"],
   ["angemeldet", "Angemeldet / bestätigt"],
+  ["angemeldet_ohne_fruehe", "Angemeldet – ohne Paul & emodrom/e4Q/JU-KNOW (Nr. 110–116)"],
   ["warteliste", "Warteliste"],
   ["eingecheckt", "Eingecheckt (nach dem Event)"],
   ["alle", "Alle aktiven Gäste"],
