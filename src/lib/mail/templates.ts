@@ -557,6 +557,8 @@ export function renderMail(type: MailType, ctx: MailContext): RenderedMail {
             { p: "Wir wünschen Ihnen schöne Feiertage und einen guten Start ins neue Jahr. Wir sehen uns 2027!" },
           ];
       gruss = "Herzliche Grüße\nMatthias Storch und Süleyman Acar";
+      // Partner stehen schon im Text – Fußzeile entfällt (Wunsch Matthias)
+      footer = "";
       break;
     }
   }
@@ -568,7 +570,7 @@ export function renderMail(type: MailType, ctx: MailContext): RenderedMail {
   if (plain) {
     return { subject, html: toPlainHtml(anrede, blocks, preheader, gruss, unsubscribe), text: toPlainText(anrede, blocks, gruss, unsubscribe), from, unsubscribe };
   }
-  return { subject, html: toHtml(anrede, blocks, assets, preheader, footer, type === "save_the_date", gruss), text: text.replace("—\nFrontline of Innovation · info@frontlineofinnovation.de", `—\n${footer} · info@frontlineofinnovation.de${type === "save_the_date" ? "" : " · https://frontlineofinnovation.de"}`), from, unsubscribe };
+  return { subject, html: toHtml(anrede, blocks, assets, preheader, footer, type === "save_the_date", gruss), text: footer ? text.replace("—\nFrontline of Innovation · info@frontlineofinnovation.de", `—\n${footer} · info@frontlineofinnovation.de${type === "save_the_date" ? "" : " · https://frontlineofinnovation.de"}`) : text.replace("\n\n—\nFrontline of Innovation · info@frontlineofinnovation.de", "\nhttps://frontlineofinnovation.de"), from, unsubscribe };
 }
 
 export class MailPlaceholderError extends Error {}
@@ -722,9 +724,9 @@ ${body}
 <p style="margin:24px 0 0">${linkNames(esc(gruss), neutral).replace(/\n/g, "<br>")}</p>${neutral ? "" : `<p style="margin:14px 0 0;font-size:14px"><a href="https://frontlineofinnovation.de" style="color:#E6941A;text-decoration:underline">frontlineofinnovation.de</a></p>`}
 ${ps}
 </td></tr>
-<tr><td style="padding:8px 28px 32px;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:1.7;color:#888"><div style="border-top:1px solid #e5e5e5;padding-top:20px">${footer
+${!footer ? "" : `<tr><td style="padding:8px 28px 32px;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:1.7;color:#888"><div style="border-top:1px solid #e5e5e5;padding-top:20px">${footer
     .split(" · ")
     .map((t, i) => (i === 0 ? `<strong style="color:#666">${esc(t)}</strong>` : esc(t.charAt(0).toUpperCase() + t.slice(1))))
-    .join("<br>")}<br><span style="display:block;margin-top:10px"><a href="mailto:info@frontlineofinnovation.de" style="color:#888">info@frontlineofinnovation.de</a>${neutral ? "" : ` &nbsp;·&nbsp; <a href="https://frontlineofinnovation.de" style="color:#888">frontlineofinnovation.de</a>`}</span></div></td></tr>
+    .join("<br>")}<br><span style="display:block;margin-top:10px"><a href="mailto:info@frontlineofinnovation.de" style="color:#888">info@frontlineofinnovation.de</a>${neutral ? "" : ` &nbsp;·&nbsp; <a href="https://frontlineofinnovation.de" style="color:#888">frontlineofinnovation.de</a>`}</span></div></td></tr>`}
 </table></td></tr></table></body></html>`;
 }
