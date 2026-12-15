@@ -1,11 +1,17 @@
 import { Person } from "@/components/person";
 import Image from "next/image";
 import { Timeline } from "@/components/timeline";
+import { Gallery, type Photo } from "@/components/gallery";
 import { PageShell } from "@/components/site";
 import { getPublicFreeSlots } from "@/lib/event";
 import { PARTICIPATION } from "@/lib/types";
 
 export const revalidate = 60;
+
+const BILDER: Photo[] = Array.from({ length: 96 }, (_, i) => {
+  const n = String(i + 1).padStart(2, "0");
+  return { src: `/images/galerie/${n}.webp`, thumb: `/images/galerie/${n}-klein.webp`, alt: `FOI Racing am Hockenheimring, 14. Dezember 2026, Bild ${i + 1}` };
+});
 
 const FAQ: { q: string; a: string }[] = [
   { q: "Was kostet die Teilnahme?", a: "Nichts. Die Partner des Tages übernehmen die Kosten." },
@@ -55,6 +61,22 @@ export default async function Home() {
               <Stat value="3" label="Lose für den guten Zweck" border="r" />
               <Stat value="11" label="Partner, die den Tag möglich machen" gold />
             </dl>
+          </div>
+        </div>
+      </section>
+
+      {/* Rückblick */}
+      <section id="bilder" aria-labelledby="bilder-h" className="border-b border-line">
+        <div className="mx-auto max-w-[1240px] px-6 py-[72px]">
+          <p className="eyebrow">Rückblick · 14. Dezember 2026</p>
+          <h2 id="bilder-h" className="mt-3 font-display text-[clamp(32px,4vw,52px)] font-bold uppercase leading-none">
+            Danke für einen großartigen Tag
+          </h2>
+          <p className="mt-6 max-w-[720px] text-[17px] leading-relaxed text-[#ddd]">
+            Über 100 Gäste, ein Nachmittag auf der Strecke und rund 19.000 Euro für den guten Zweck. Hier finden Sie alle {BILDER.length} Bilder des Tages – zum Vergrößern anklicken.
+          </p>
+          <div className="mt-10">
+            <Gallery color photos={BILDER} />
           </div>
         </div>
       </section>
