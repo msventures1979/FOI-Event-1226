@@ -530,13 +530,35 @@ export function renderMail(type: MailType, ctx: MailContext): RenderedMail {
       gruss = "Herzliche Grüße\nMatthias Storch, Süleyman Acar und Paul Muck";
       break;
     }
-    case "danke":
-      subject = "Danke für einen besonderen Tag – FOI Racing";
-      blocks = [
-        { p: "vielen Dank, dass Sie dabei waren. Wir hoffen, der Tag auf der Strecke und der Abend im Restaurant bleiben Ihnen in Erinnerung." },
-        { p: "Die Fotos des Tages finden Sie hier: [Link zur Galerie]" },
-      ];
+    case "danke": {
+      // Dank nach dem Event (15.12.) – Text abgestimmt mit Matthias im Chat
+      subject = "Danke für einen grandiosen Tag am Hockenheimring";
+      preheader = "Rund 19.000 Euro für den guten Zweck – und alle Bilder des Tages zum Teilen.";
+      const sp = "Danke auch an Paul Muck und das Team der **School of Racing**, an unseren Hauptsponsor **KOS Klima** und an alle Partner, die diesen Tag möglich gemacht haben: **UNZER, billiger.de, ox8 Corporate Finance, COVADO, ROHDE BAIER, MotorWorld Inn, e4 Qualification, Hockenheimring** und **MARKTFORM**.";
+      blocks = du
+        ? [
+            { p: "was für ein Tag! Danke, dass du bei der FOI Racing Weihnachtsfeier dabei warst. Driften, eigene Runden auf der Strecke, viele gute Gespräche beim Early Dinner: Uns hat es riesigen Spaß gemacht, und wir hoffen, dir auch." },
+            { p: "Besonders gefreut hat uns die Charity-Auktion. Gemeinsam sind rund **19.000 Euro** zusammengekommen. Das Geld geht je zur Hälfte an die Freezone Straßenkids Mannheim und an den Förderverein der Marie-Marcks-Schule. Ein großes Dankeschön an **Maik Käbisch**, der die Auktion mit so viel Charme und Tempo geführt hat, und an alle, die mitgeboten haben!" },
+            { p: "Alle Bilder des Tages findest du hier:" },
+            { buttons: [{ label: "Zu den Bildern", href: `${ctx.siteUrl}/#bilder`, primary: true }] },
+            { p: "Die Bilder darfst du gerne nutzen und auch auf LinkedIn teilen. Wir freuen uns, wenn du uns dabei markierst." },
+            { p: "Frontline of Innovation lebt von den Menschen, die mitmachen. Wenn du jemanden kennst, der gut in unsere Runde passt, schreib uns einfach. Wir erweitern unser Netzwerk gerne um spannende Persönlichkeiten." },
+            { p: sp },
+            { p: "Wir wünschen dir schöne Feiertage und einen guten Start ins neue Jahr. Wir sehen uns 2027!" },
+          ]
+        : [
+            { p: "was für ein Tag! Danke, dass Sie bei der FOI Racing Weihnachtsfeier dabei waren. Driften, eigene Runden auf der Strecke, viele gute Gespräche beim Early Dinner: Uns hat es riesigen Spaß gemacht, und wir hoffen, Ihnen auch." },
+            { p: "Besonders gefreut hat uns die Charity-Auktion. Gemeinsam sind rund **19.000 Euro** zusammengekommen. Das Geld geht je zur Hälfte an die Freezone Straßenkids Mannheim und an den Förderverein der Marie-Marcks-Schule. Ein großes Dankeschön an **Maik Käbisch**, der die Auktion mit so viel Charme und Tempo geführt hat, und an alle, die mitgeboten haben!" },
+            { p: "Alle Bilder des Tages finden Sie hier:" },
+            { buttons: [{ label: "Zu den Bildern", href: `${ctx.siteUrl}/#bilder`, primary: true }] },
+            { p: "Die Bilder dürfen Sie gerne nutzen und auch auf LinkedIn teilen. Wir freuen uns, wenn Sie uns dabei markieren." },
+            { p: "Frontline of Innovation lebt von den Menschen, die mitmachen. Wenn Sie jemanden kennen, der gut in unsere Runde passt, schreiben Sie uns einfach. Wir erweitern unser Netzwerk gerne um spannende Persönlichkeiten." },
+            { p: sp },
+            { p: "Wir wünschen Ihnen schöne Feiertage und einen guten Start ins neue Jahr. Wir sehen uns 2027!" },
+          ];
+      gruss = "Herzliche Grüße\nMatthias Storch und Süleyman Acar";
       break;
+    }
   }
 
   const text = toText(anrede, blocks, gruss);
