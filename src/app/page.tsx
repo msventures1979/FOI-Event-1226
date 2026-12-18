@@ -91,7 +91,19 @@ export default async function Home() {
           <p className="mt-6 max-w-[720px] text-[17px] leading-relaxed text-[#ddd]">
             Über 100 Gäste, ein Nachmittag auf der Strecke und rund 19.000 Euro für den guten Zweck. Hier finden Sie alle {BILDER_GESAMT} Bilder des Tages – sortiert nach Kapiteln, zum Vergrößern anklicken.
           </p>
-          <div className="mt-10">
+          <figure className="mt-10">
+            <video
+              controls
+              playsInline
+              preload="none"
+              poster="/video/FOI-Racing-Teaser.jpg"
+              className="aspect-video w-full bg-black"
+            >
+              <source src="/video/FOI-Racing-Teaser.mp4" type="video/mp4" />
+            </video>
+            <figcaption className="mt-3 text-xs text-dim">Der Tag in 43 Sekunden – mit Ton.</figcaption>
+          </figure>
+          <div className="mt-12">
             <GalleryTabs tabs={REITER} />
           </div>
         </div>
