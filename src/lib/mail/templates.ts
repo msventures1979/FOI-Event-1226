@@ -536,7 +536,7 @@ export function renderMail(type: MailType, ctx: MailContext): RenderedMail {
       // Alle Bilder online, Dank an die Partner, Weihnachtsgrüße (18.12.) – Text abgestimmt mit Matthias im Chat
       subject = "Frohe Weihnachten – und alle Bilder vom Hockenheimring";
       preheader = "Über 360 Bilder und der Film zum Tag – dazu ein Dank an unsere Partner.";
-      const archiv = "https://frontlineofinnovation.de/archiv/racing-edition-2026";
+      const archiv = "https://frontlineofinnovation.de/archiv/racing-edition-2026?utm_source=foi-mail&utm_medium=email&utm_campaign=weihnachten-2026";
       const partner = "Ein Tag wie dieser ist nur möglich, weil Partner an unsere Idee glauben. Ihnen möchten wir zum Jahresende noch einmal ausdrücklich danken: unserem Hauptsponsor **KOS Klima**, **Paul Muck und der School of Racing** sowie **UNZER, billiger.de, ox8 Corporate Finance, COVADO, ROHDE BAIER, dem MotorWorld Inn, e4 Qualification, dem Hockenheimring** und **MARKTFORM**.";
       blocks = du
         ? [
