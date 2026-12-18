@@ -15,6 +15,7 @@ export type MailType =
   | "letzte_infos"
   | "vorabend"
   | "danke"
+  | "weihnachten"
   | "nachfrage";
 
 export const MAIL_LABEL: Record<MailType, string> = {
@@ -32,6 +33,7 @@ export const MAIL_LABEL: Record<MailType, string> = {
   nachfrage: "9 · Nachfrage: „bin dabei“ geklickt, nicht angemeldet",
   vorabend: "11 · Erinnerung am Vortag (3 Fassungen je Teilnahme)",
   danke: "10 · Danke & Fotos",
+  weihnachten: "12 · Alle Bilder online & Weihnachtsgrüße",
 };
 
 export interface MailContext {
@@ -528,6 +530,36 @@ export function renderMail(type: MailType, ctx: MailContext): RenderedMail {
         { p: du ? "Wir freuen uns auf dich!" : "Wir freuen uns auf Sie!" },
       ];
       gruss = "Herzliche Grüße\nMatthias Storch, Süleyman Acar und Paul Muck";
+      break;
+    }
+    case "weihnachten": {
+      // Alle Bilder online, Dank an die Partner, Weihnachtsgrüße (18.12.) – Text abgestimmt mit Matthias im Chat
+      subject = "Frohe Weihnachten – und alle Bilder vom Hockenheimring";
+      preheader = "Über 360 Bilder und der Film zum Tag – dazu ein Dank an unsere Partner.";
+      const archiv = "https://frontlineofinnovation.de/archiv/racing-edition-2026";
+      const partner = "Ein Tag wie dieser ist nur möglich, weil Partner an unsere Idee glauben. Ihnen möchten wir zum Jahresende noch einmal ausdrücklich danken: unserem Hauptsponsor **KOS Klima**, **Paul Muck und der School of Racing** sowie **UNZER, billiger.de, ox8 Corporate Finance, COVADO, ROHDE BAIER, dem MotorWorld Inn, e4 Qualification, dem Hockenheimring** und **MARKTFORM**.";
+      blocks = du
+        ? [
+            { p: "kurz vor den Feiertagen noch ein letzter Gruß vom Hockenheimring: **Alle Bilder des Tages sind jetzt online.** Über 360 Aufnahmen, sortiert von der Ankunft am Ring über die Runden auf der Strecke bis zur Versteigerung am Abend. Dazu gibt es einen kurzen Film, der den Tag in 43 Sekunden zusammenfasst." },
+            { buttons: [{ label: "Alle Bilder und den Film ansehen", href: archiv, primary: true }] },
+            { p: "Die Bilder darfst du gerne nutzen und teilen. Wir freuen uns, wenn du uns auf LinkedIn markierst." },
+            { p: partner },
+            { p: "Wenn in deinem Unternehmen ein Thema ansteht, bei dem einer unserer Partner helfen kann, denk gerne an sie. Wir stellen den Kontakt jederzeit persönlich her." },
+            { partners: true },
+            { p: "Wir wünschen dir und deiner Familie frohe Weihnachten, erholsame Feiertage und einen guten Start in ein erfolgreiches 2027. Wir freuen uns auf ein Wiedersehen!" },
+          ]
+        : [
+            { p: "kurz vor den Feiertagen noch ein letzter Gruß vom Hockenheimring: **Alle Bilder des Tages sind jetzt online.** Über 360 Aufnahmen, sortiert von der Ankunft am Ring über die Runden auf der Strecke bis zur Versteigerung am Abend. Dazu gibt es einen kurzen Film, der den Tag in 43 Sekunden zusammenfasst." },
+            { buttons: [{ label: "Alle Bilder und den Film ansehen", href: archiv, primary: true }] },
+            { p: "Die Bilder dürfen Sie gerne nutzen und teilen. Wir freuen uns, wenn Sie uns auf LinkedIn markieren." },
+            { p: partner },
+            { p: "Wenn in Ihrem Unternehmen ein Thema ansteht, bei dem einer unserer Partner helfen kann, denken Sie gerne an sie. Wir stellen den Kontakt jederzeit persönlich her." },
+            { partners: true },
+            { p: "Wir wünschen Ihnen und Ihrer Familie frohe Weihnachten, erholsame Feiertage und einen guten Start in ein erfolgreiches 2027. Wir freuen uns auf ein Wiedersehen!" },
+          ];
+      gruss = "Herzliche Grüße\nMatthias Storch und Süleyman Acar";
+      // Partner stehen als Logo-Leiste im Text – Fußzeile entfällt
+      footer = "";
       break;
     }
     case "danke": {

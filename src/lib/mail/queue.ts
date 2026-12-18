@@ -10,7 +10,7 @@ import type { Guest, Registration } from "@/lib/types";
 const COPY_TYPES = new Set<string>(["bestaetigung", "absage", "warteliste", "platz_frei", "nachfrage"]);
 
 /** Mails, die nur ein Mal pro Gast verschickt werden (außer manuell erzwungen). */
-const ONCE: MailType[] = ["interesse", "interesse_erinnerung", "save_the_date", "einladung", "erinnerung", "letzte_infos", "vorabend", "danke", "nachfrage"];
+const ONCE: MailType[] = ["interesse", "interesse_erinnerung", "save_the_date", "einladung", "erinnerung", "letzte_infos", "vorabend", "danke", "weihnachten", "nachfrage"];
 
 /** Puffer, der im Tageslimit für transaktionale Mails (Bestätigung, Warteliste …) frei bleibt. */
 const TRANSACTIONAL_RESERVE = 20;
