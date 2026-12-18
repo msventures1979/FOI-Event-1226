@@ -1,7 +1,9 @@
 import { Person } from "@/components/person";
 import Image from "next/image";
 import { Timeline } from "@/components/timeline";
-import { Gallery, type Photo } from "@/components/gallery";
+import { type Photo } from "@/components/gallery";
+import { GalleryTabs, type Tab } from "@/components/gallery-tabs";
+import { KAPITEL } from "@/lib/galerie";
 import { PageShell } from "@/components/site";
 import { getPublicFreeSlots } from "@/lib/event";
 import { PARTICIPATION } from "@/lib/types";
@@ -12,6 +14,20 @@ const BILDER: Photo[] = Array.from({ length: 96 }, (_, i) => {
   const n = String(i + 1).padStart(2, "0");
   return { src: `/images/galerie/${n}.webp`, thumb: `/images/galerie/${n}-klein.webp`, alt: `FOI Racing am Hockenheimring, 14. Dezember 2026, Bild ${i + 1}` };
 });
+
+const REITER: Tab[] = [
+  { id: "highlights", label: "Highlights", photos: BILDER },
+  ...KAPITEL.map((k) => ({
+    id: k.id,
+    label: k.label,
+    photos: k.files.map((f, i) => ({
+      src: `/images/galerie/kapitel/${k.dir}/${f}.webp`,
+      thumb: `/images/galerie/kapitel/${k.dir}/${f}-klein.webp`,
+      alt: `FOI Racing am Hockenheimring, ${k.label}, Bild ${i + 1}`,
+    })),
+  })),
+];
+const BILDER_GESAMT = REITER.reduce((n, t) => n + t.photos.length, 0);
 
 const FAQ: { q: string; a: string }[] = [
   { q: "Was kostet die Teilnahme?", a: "Nichts. Die Partner des Tages übernehmen die Kosten." },
@@ -73,10 +89,10 @@ export default async function Home() {
             Danke für einen großartigen Tag
           </h2>
           <p className="mt-6 max-w-[720px] text-[17px] leading-relaxed text-[#ddd]">
-            Über 100 Gäste, ein Nachmittag auf der Strecke und rund 19.000 Euro für den guten Zweck. Hier finden Sie alle {BILDER.length} Bilder des Tages – zum Vergrößern anklicken.
+            Über 100 Gäste, ein Nachmittag auf der Strecke und rund 19.000 Euro für den guten Zweck. Hier finden Sie alle {BILDER_GESAMT} Bilder des Tages – sortiert nach Kapiteln, zum Vergrößern anklicken.
           </p>
           <div className="mt-10">
-            <Gallery color photos={BILDER} />
+            <GalleryTabs tabs={REITER} />
           </div>
         </div>
       </section>
